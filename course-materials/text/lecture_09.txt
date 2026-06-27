@@ -1,0 +1,253 @@
+# عملي_المحاضرة_7_خوارزميات_4_splay_tree_1.pdf
+
+--- Page 1 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+كود بلغة بايثون يشرح الية بناء شجرة  splay tree   
+#include <iostream> 
+using namespace std; 
+ 
+// تمثل عقدة واحدة في الشجرة  
+struct Node { 
+    int value; 
+    Node* left; 
+    Node* right; 
+ 
+    Node(int v) { 
+        value = v; 
+        left = NULL; 
+        right = NULL; 
+    } 
+}; 
+ 
+// دوران يميني  
+Node* rightRotate(Node* root) { 
+    Node* x = root->left; 
+    root->left = x->right; 
+    x->right = root; 
+    return x; 
+} 
+ 
+// دوران يساري  
+Node* leftRotate(Node* root) { 
+    Node* x = root->right; 
+    root->right = x->left; 
+    x->left = root; 
+
+--- Page 2 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+    return x; 
+} 
+ 
+// تابع Splay: ينقل العقدة المطلوبة إلى الجذر  
+Node* splay(Node* root, int value) { 
+    if (root == NULL || root->value == value) 
+        return root; 
+ 
+    // القيمة في الفرع الأيسر  
+    if (value < root->value) { 
+        if (root->left == NULL) 
+            return root; 
+ 
+        // Zig-Zig 
+        if (value < root->left->value) { 
+            root->left->left = splay(root->left->left, value); 
+            root = rightRotate(root); 
+        } 
+ 
+        // Zig-Zag 
+        else if (value > root->left->value) { 
+            root->left->right = splay(root->left->right, value); 
+ 
+            if (root->left->right != NULL) 
+                root->left = leftRotate(root->left); 
+        } 
+ 
+        if (root->left == NULL) 
+            return root; 
+        else 
+
+--- Page 3 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+            return rightRotate(root); 
+    } 
+ 
+    // القيمة في الفرع الأيمن  
+    else { 
+        if (root->right == NULL) 
+            return root; 
+ 
+        // Zag-Zig 
+        if (value < root->right->value) { 
+            root->right->left = splay(root->right->left, value); 
+ 
+            if (root->right->left != NULL) 
+                root->right = rightRotate(root->right); 
+        } 
+ 
+        // Zag-Zag 
+        else if (value > root->right->value) { 
+            root->right->right = splay(root->right->right, value); 
+            root = leftRotate(root); 
+        } 
+ 
+        if (root->right == NULL) 
+            return root; 
+        else 
+            return leftRotate(root); 
+    } 
+} 
+ 
+// إدراج عنصر جديد  
+
+--- Page 4 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+Node* insert(Node* root, int value) { 
+    if (root == NULL) 
+        return new Node(value); 
+ 
+    root = splay(root, value); 
+ 
+    if (root->value == value) 
+        return root; 
+ 
+    Node* newNode = new Node(value); 
+ 
+    if (value < root->value) { 
+        newNode->right = root; 
+        newNode->left = root->left; 
+        root->left = NULL; 
+    } else { 
+        newNode->left = root; 
+        newNode->right = root->right; 
+        root->right = NULL; 
+    } 
+ 
+    return newNode; 
+} 
+ 
+// البحث عن عنصر  
+Node* search(Node* root, int value) { 
+    root = splay(root, value); 
+ 
+    if (root != NULL && root->value == value) 
+        cout << "العنصر موجود endl; 
+
+--- Page 5 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+    else 
+        cout << "العنصر غير موجودendl; 
+ 
+    return root; 
+} 
+ 
+// حذف عنصر  
+Node* deleteNode(Node* root, int value) { 
+    if (root == NULL) 
+        return NULL; 
+ 
+    root = splay(root, value); 
+ 
+    if (root->value != value) 
+        return root; 
+ 
+    if (root->left == NULL) { 
+        root = root->right; 
+    } else { 
+        Node* rightTree = root->right; 
+        root = root->left; 
+        root = splay(root, value); 
+        root->right = rightTree; 
+    } 
+ 
+    return root; 
+} 
+ 
+// طباعة Preorder 
+void preorder(Node* root) { 
+
+--- Page 6 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+    if (root != NULL) { 
+        cout << root->value << " "; 
+        preorder(root->left); 
+        preorder(root->right); 
+    } 
+} 
+ 
+// البرنامج الرئيسي  
+int main() { 
+    Node* root = NULL; 
+ 
+    int values[] = {40, 20, 60, 10, 30, 50, 70}; 
+ 
+    cout << "إدراج القيمendl; 
+ 
+    for (int i = 0; i < 7; i++) { 
+        root = insert(root, values[i]); 
+ 
+        cout << "بعد إدراج  values[i] << ": "; 
+        preorder(root); 
+        cout << endl; 
+ 
+        cout << "الجذر الحالي  root->value << endl; 
+        cout << "------------------" << endl; 
+    } 
+ 
+    cout << "\nالبحث عن 30 :" << endl; 
+    root = search(root, 30); 
+    cout << "الشجرة بعد البحث;" :  
+    preorder(root); 
+
+--- Page 7 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+    cout << endl; 
+    cout << "الجذر الحالي  root->value << endl; 
+ 
+    cout << "\nحذف 20 :" << endl; 
+    root = deleteNode(root, 20); 
+    cout << "الشجرة بعد الحذف;" :  
+    preorder(root); 
+    cout << endl; 
+    cout << "الجذر الحالي  root->value << endl; 
+ 
+    cout << "\nالبحث عن 70 :" << endl; 
+    root = search(root, 70); 
+    cout << "الشجرة بعد البحث;" :  
+    preorder(root); 
+    cout << endl; 
+    cout << "الجذر الحالي  root->value << endl; 
+ 
+    return 0; 
+} 
+ 
+ 
+
+
+--- Page 8 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+ 

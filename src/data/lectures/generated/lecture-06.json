@@ -1,0 +1,300 @@
+{
+  "id": "lecture-06",
+  "num": "06",
+  "slug": "btree",
+  "title": "المحاضرة 6 — برمجة BT/B-Tree",
+  "blocks": [
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "using namespace std;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "struct Node {\n    int data;\n    Node* left;\n    Node* right;\n    Node(int x) : data(x), left(nullptr), right(nullptr) {}\n};"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void preorder(Node* root) {\n    // TODO\n}"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void inorder(Node* root) {\n    // TODO\n}"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void postorder(Node* root) {"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "int main() {\n    Node* root = new Node(10);\n    root->left = new Node(7);\n    root->right = new Node(14);\n    root->left->left = new Node(1);\n    root->left->right = new Node(8);\n    root->left->left->right = new Node(5);\n    root->right->right = new Node(20);"
+    },
+    {
+      "type": "exercise",
+      "title": "التمرين الأول:",
+      "body": [],
+      "solution": [
+        "أكمل الدوال الناقصة   فقط لطباعة اجتيازات الشجرة الثنائية  Binary Tree الآتية: preorder، inorder، postorder ثم اكتب ناتج التنفيذ المتوقع.",
+        "include <iostream>",
+        "TODO }",
+        "cout << \"Preorder: \"; preorder(root); cout << endl; cout << \"Inorder: \"; inorder(root); cout << endl; cout << \"Postorder: \"; postorder(root); cout << endl; }"
+      ]
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "Node* buildFromPreIn(vector<int>& pre, vector<int>& in,\n                     int inL, int inR, int& preIndex,\n                     unordered_map<int,int>& pos) {\n    // TODO\n}"
+    },
+    {
+      "type": "exercise",
+      "title": "التمرين الثاني :",
+      "body": [
+        "Binary Tree من الترتيبين الآتيين :",
+        "إكماله المطلوب  الكود :"
+      ],
+      "solution": [
+        "اكتب الدالة  فقط اعتماد ا على كود التمرين السابق                                    ، buildFromPreIn  تبني الشجرة الثنائية",
+        "preorder و inorder ثم اطبع ناتج الاجتياز postorder. preorder = {10, 7, 1, 5, 8, 14, 20} inorder  = {1, 5, 7, 8, 10, 14, 20}"
+      ]
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "#include <iostream>\n#include <vector>\n#include <unordered_map>\nusing namespace std;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "struct Node {\n    int data;\n    Node* left;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    Node* right;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    Node(int x) : data(x), left(nullptr), right(nullptr) {}\n};"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "Node* buildFromPostIn(vector<int>& post, vector<int>& in,\n                      int inL, int inR, int& postIndex,\n                      unordered_map<int,int>& pos) {\n    if (inL > inR)\n        return nullptr;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    int rootValue = ____________________;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    Node* root = new Node(rootValue);"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    int k = ____________________;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void preorder(Node* root) {\n    if (!root) return;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "int main() {\n    vector<int> post = {5, 1, 8, 7, 20, 14, 10};\n    vector<int> in   = {1, 5, 7, 8, 10, 14, 20};"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    int postIndex = post.size() - 1;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    Node* root = buildFromPostIn(post, in, 0, in.size() - 1, postIndex, pos);"
+    },
+    {
+      "type": "exercise",
+      "title": "التمرين الثالث:",
+      "body": [
+        "buildFromPostIn لبناء الشجرة من الترتيبين :"
+      ],
+      "solution": [
+        "اعتماد ا على فكرة بناء الشجرة الثنائية                                        Binary Tree من التمرين السابق، أكمل الدالة",
+        "postorder و inorder postorder = {5, 1, 8, 7, 20, 14, 10} inorder = {1, 5, 7, 8, 10, 14, 20}",
+        "ثم اطبع ناتج الاجتياز preorder.",
+        "// أكمل هذه الدالة",
+        "// 1. خذ قيمة الجذر من نهاية postorder",
+        "// 2. أنقص postIndex ____________________;",
+        "// 3. حدد موقع الجذر داخل inorder",
+        "// 4. ابن  الفرع الأيمن أو root->right = buildFromPostIn(post, in, ____________, ____________, postIndex, pos);",
+        "// 5. ابن  الفرع الأيسر root->left = buildFromPostIn(post, in, ____________, ____________, postIndex, pos);",
+        "return root; }",
+        "cout << root->data << \" \"; preorder(root->left); preorder(root->right); }",
+        "unordered_map<int,int> pos;",
+        "for (int i = 0; i < (int)in.size(); i++) { pos[in[i]] = i; }",
+        "cout << \"Preorder: \"; preorder(root);",
+        "return 0; }"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "التمرين الرابع",
+      "body": [
+        "Tree من الرتبة m.  ثم يحسب ويطبع القيم الآتية:",
+        "ثم اختبر البرنامج عند القيم :"
+      ],
+      "solution": [
+        "اكتب برنامج ا بلغة                    C++ يقرأ رتبة شجرة   B-Tree وهي  m، اعتمد القوانين الخاصة بشجرة  B-",
+        "maxKeys minKeys maxChildren minChildren",
+        "m = 3 m = 4 m = 5"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "التمرين الخامس",
+      "body": [
+        "القيم المراد إدراجها :"
+      ],
+      "solution": [
+        "نف ذ برنامج ا مبس ط ا بلغة                            C++ لإدراج القيم الآتية في شجرة  B-Tree من الرتبة : m = 3 ثم اطبع مستويات الشجرة  Level Order بعد انتهاء عملية الإدراج .",
+        "20, 10, 30, 5, 15, 25, 35, 12"
+      ]
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "SplitResult insertRec(BTreeNode* node, int key) {\n    if (node->leaf) {\n        node->keys.push_back(key); // Error: المفاتيح قد لا تبقى مرتبة"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "        int i = 0;\n        while (i < node->keys.size() && key > node->keys[i]) i++;"
+    },
+    {
+      "type": "exercise",
+      "title": "التمرينالسادس:",
+      "body": [],
+      "solution": [
+        "يحتوي الكود الآتي على أخطاء منطقية تؤدي إلى إدراج غير صحيح في شجرة B-Tree. حد د الأخطاء الموجودة في الكود، ثم اكتب التصحيح المناسب لها                                                           .",
+        "} else {",
+        "insertRec(node->children[i], key); // Error: يتجاهل نتيجة split القادمة من الابن }",
+        "if (node->keys.size() > maxKeys) return splitNode(node);",
+        "return {false, 0, nullptr}; }"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "التمرينالسابع:",
+      "body": [],
+      "solution": []
+    },
+    {
+      "type": "exercise",
+      "title": "تمرين شامل: بناء برنامج كامل لإدراج القيم في  B-Tree",
+      "body": [],
+      "solution": [
+        "اكتب برنامج ا بلغة                   C++ يقرأ رتبة شجرة   B-Tree وهي  m، ثم يقرأ عدد القيم المراد إدراجها  n، وبعد ذلك يقرأ القيم ويدر جها في الشجرة بالترتيب المعطى                                                  . يجب أن ينف ذ البرنامج المتطلبات الآتية                                      :"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "الطلب الأول:",
+      "body": [],
+      "solution": [
+        "استدعاء المكتبات اللازمة، وتعريف بنية العقدة  BTreeNode بحيث تحتوي على: keys: لتخزين مفاتيح العقدة . children: لتخزين أبناء العقدة . leaf: لتحديد هل العقدة ورقة أم عقدة داخلية ."
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "الطلب الثاني:",
+      "body": [
+        "تعريف الصنف  BTree، بحيث يحتوي على:",
+        "مع كتابة دوال لحساب وطباعة خصائص الشجرة :"
+      ],
+      "solution": [
+        "root: جذر الشجرة . m: رتبة شجرة  B-Tree.",
+        "maxKeys minKeys maxChildren minChildren"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "الطلب الثالث:",
+      "body": [],
+      "solution": [
+        "كتابة دالة الإدراج  insert لإدراج القيم في شجرة  B-Tree."
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "الطلب الرابع :",
+      "body": [],
+      "solution": [
+        "كتابة الدالة insertInternal لمعالجة الإدراج داخل العقد، سواء كانت العقدة ورقة أو عقدة داخلية ."
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "الطلب الخامس:",
+      "body": [],
+      "solution": [
+        "كتابة الدالة splitNode لمعالجة حالة الامتلاء overflow، وتنفيذ عملية الانقسام split، مع رفع المفتاح الأوسط إلى العقدة الأب ."
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "الطلب السادس:",
+      "body": [],
+      "solution": [
+        "كتابة الدالة printLevelOrder لطباعة مستويات الشجرة  Level Order بعد كل عملية إدراج ."
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "الطلب السابع:",
+      "body": [
+        "كتابة الدالة main بحيث تقوم بما يأتي:",
+        "• قراءة رتبة الشجرة  m.",
+        "• قراءة عدد القيم  n.",
+        "• إنشاء شجرة   B-Tree.",
+        "• طباعة خصائص الشجرة .",
+        "• قراءة القيم وإدراجها بالترتيب .",
+        "• طباعة مستويات الشجرة   Level Order بعد كل إدراج .",
+        "مدخلات مقترحة للاختبار :"
+      ],
+      "solution": [
+        "m = 4 values = 5 3 21 9 1 7 10 12 4 8"
+      ]
+    }
+  ]
+}

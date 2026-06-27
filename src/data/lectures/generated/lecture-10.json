@@ -1,0 +1,177 @@
+{
+  "id": "lecture-10",
+  "num": "10",
+  "slug": "red-black",
+  "title": "ملحق — Red-Black Tree",
+  "blocks": [
+    {
+      "type": "exercise",
+      "title": "التمرين الأول إعادة التلوين Recoloring))",
+      "body": [],
+      "solution": [
+        "ابدأ بشجرة Red-Black فارغة، ثم أدخل القيم بالترتيب: 7, 3, 18, 10, 22, 8 المطلوب: رسم الشجرة بعد كل عملية إدراج. الشكل النهائي"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "التمرين الثاني (الحالتان LL و RR)",
+      "body": [],
+      "solution": [
+        "ابدأ بشجرة Red-Black فارغة، ثم أدخل القيم بالترتيب: 10, 20, 30, 40, 50 المطلوب: رسم الشجرة بعد كل عملية إدراج وتحديد نوع الدوران. الشكل النهائي"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "التمرين الثالث (الحالتان LR و RL)",
+      "body": [],
+      "solution": [
+        "ابدأ بشجرة Red-Black فارغة، ثم أدخل القيم بالترتيب: 30, 10, 20, 40, 35 المطلوب: رسم الشجرة بعد كل عملية إدراج وتحديد نوع الدوران. الشكل النهائي"
+      ]
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "#include <iostream>\nusing namespace std;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "enum Color { RED, BLACK };"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "struct Node  {\n    int data;\n    Color color;\n    Node *left, *right, *parent;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    Node(int value)  {\n        data = value;\n        color = RED;\n        left = right = parent = nullptr;\n    }\n;}"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "class RedBlackTree  {"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    Node* root;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    void leftRotate(Node* x)  {\n        Node* y = x->right;\n        x->right = y->left;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    void rightRotate(Node* x)  {\n        Node* y = x->left;\n        x->left = y->right;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    void fixInsert(Node* k)  {\n        while (k != root && k->parent->color == RED)  {\n            Node* parent = k->parent;\n            Node* grandparent = parent->parent;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "                Node* uncle = grandparent->right;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "                Node* uncle = grandparent->left;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    void printTree(Node* node, string space = \"\", bool right = true)  {"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    void insert(int value)  {\n        Node* newNode = new Node(value);"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "        Node* parent = nullptr;\n        Node* current = root;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    void print{ )(\n        printTree(root);\n    }\n;}"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "int main{ )(\n    RedBlackTree tree;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    int values { = ][10 ,18 ,7 ,15 ,16 ,30 ,25 ,40;}"
+    },
+    {
+      "type": "exercise",
+      "title": "تمرين شامل التمرين",
+      "body": [
+        "المطلوب:",
+        "private:",
+        "public:"
+      ],
+      "solution": [
+        "ابدأ بشجرة Red-Black Tree فارغة، ثم أدخل القيم التالية بالترتيب: 20, 10, 30, 5, 15, 25, 35, 12, 18, 14",
+        "1. رسم الشجرة بعد كل عملية إدراج .",
+        "2. تحديد متى حدثت إعادة التلوين (Recoloring). 3. تحديد نوع الدوران المستخدم إن وجد . 4. رسم الشكل النهائي للشجرة .",
+        "الشكل النهائي",
+        "if (y->left != nullptr) y->left->parent = x;",
+        "y->parent = x->parent;",
+        "if (x->parent == nullptr) root = y; else if (x == x->parent->left) x->parent->left = y; else x->parent->right = y;",
+        "y->left = x; x->parent = y; }",
+        "if (y->right != nullptr) y->right->parent = x;",
+        "y->parent = x->parent;",
+        "if (x->parent == nullptr) root = y; else if (x == x->parent->right) x->parent->right = y; else x->parent->left = y;",
+        "y->right = x; x->parent = y; }",
+        "if (parent == grandparent->left)  {",
+        "if (uncle != nullptr && uncle->color == RED)  { parent->color = BLACK; uncle->color = BLACK; grandparent->color = RED; k = grandparent; } else  { if (k == parent->right)  { k = parent; leftRotate(k);",
+        "parent->color = BLACK; grandparent->color = RED; rightRotate(grandparent); } } else  {",
+        "if (uncle != nullptr && uncle->color == RED)  { parent->color = BLACK; uncle->color = BLACK; grandparent->color = RED; k = grandparent; } else  { if (k == parent->left)  { k = parent; rightRotate(k); }",
+        "parent->color = BLACK; grandparent->color = RED; leftRotate(grandparent); } } }",
+        "root->color = BLACK; }",
+        "if (node == nullptr) return;",
+        "cout << space;",
+        "if (right) cout << \"R ----;\" else cout << \"L ----;\"",
+        "string color = (node->color == RED) ? \"RED\" : \"BLACK;\" cout << node->data << \"(\" << color << \")\" << endl;",
+        "printTree(node->left, space + \"     \", false); printTree(node->right, space + \"     \", true); }",
+        "RedBlackTree{ )( root = nullptr; }",
+        "while (current != nullptr)  { parent = current;",
+        "if (newNode->data < current->data) current = current->left; else current = current->right; }",
+        "newNode->parent = parent;",
+        "if (parent == nullptr) root = newNode; else if (newNode->data < parent->data) parent->left = newNode; else parent->right = newNode;",
+        "fixInsert(newNode); }",
+        "for (int x : values)  { tree.insert(x); cout << \"\\nAfter inserting \" << x << \":\\n;\"",
+        "tree.print;)( }",
+        "return 0; }"
+      ]
+    }
+  ]
+}

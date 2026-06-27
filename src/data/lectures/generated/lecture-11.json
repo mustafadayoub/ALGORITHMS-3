@@ -1,0 +1,209 @@
+{
+  "id": "lecture-11",
+  "num": "11",
+  "slug": "exam",
+  "title": "الامتحان العملي",
+  "blocks": [
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "#include <iostream>\n#include <cmath>\nusing namespace std;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "struct Node {\n    int data;\n    Node* left;\n    Node* right;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    Node(int x) {\n        data = x;\n        left = right = nullptr;\n    }\n};"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void preorder(Node* root) {\n    if (!root) return;\n    cout << root->data << \" \";"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void inorder(Node* root) {\n    if (!root) return;\n    inorder(root->left);\n    cout << root->data << \" \";\n    inorder(root->right);\n}"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void postorder(Node* root) {\n    if (!root) return;\n    postorder(root->left);\n    postorder(root->right);\n    cout << root->data << \" \";\n}"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "struct BNode {\n    int* keys;\n    int n;\n    bool leaf;\n    BNode** child;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void printNode(BNode* node) {\n    cout << \"[ \";\n    for (int i = 0; i < node->n; i++)\n        cout << node->keys[i] << \" \";\n    cout << \"]\";\n}"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void printTree(BNode* root, int level = 0) {\n    if (!root) return;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "struct RNode {\n    int value;\n    RNode* left;\n    RNode* right;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void preorderR(RNode* root) {\n    if (root) {\n        cout << root->value << \" \";\n        preorderR(root->left);\n        preorderR(root->right);\n    }\n}"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "struct AVLNode {\n    int data;\n    AVLNode* left;\n    AVLNode* right;\n    int height;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "int height(AVLNode* root) {\n    if (root == NULL)\n        return -1;\n    return root->height;\n}"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "int getBF(AVLNode* root) {\n    if (root == NULL)\n        return 0;\n    return height(root->left) - height(root->right);\n}"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "int maxValue(int a, int b) {\n    return (a > b) ? a : b;\n}"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    int bf = getBF(root);"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void preorderAVL(AVLNode* root) {\n    if (root == NULL)\n        return;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "int main() {"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    int choice;\n    cin >> choice;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "        Node* root = new Node(10);\n        root->left = new Node(7);\n        root->right = new Node(14);\n        root->left->left = new Node(1);\n        root->left->right = new Node(8);"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "        int m;\n        cout << \"Enter order of B-Tree: \";\n        cin >> m;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "        int maxKeys = m - 1;\n        int minKeys = ceil(m / 2.0) - 1;\n        int maxChildren = m;\n        int minChildren = ceil(m / 2.0);"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "        int values[] = {70, 50, 90, 40, 60, 30};"
+    },
+    {
+      "type": "exercise",
+      "title": "الكودات المطلوبة في مادة الخوارزميات وبنى المعطيات 3",
+      "body": [
+        "// This program combines:"
+      ],
+      "solution": [
+        "// ======================================================",
+        "// 1- Binary Tree Traversals // 2- B-Tree Properties + Simple Structure Print // 3- Tree Rotations // 4- AVL Tree Insertion + Balancing // ======================================================",
+        "// ======================== // SECTION 1: Binary Tree // ========================",
+        "preorder(root->left); preorder(root->right); }",
+        "// ======================== // SECTION 2: B-Tree // ========================",
+        "BNode(int m, bool isLeaf) { keys = new int[m - 1]; child = new BNode * [m]; n = 0;",
+        "leaf = isLeaf; } };",
+        "cout << \"Level \" << level << \" : \"; printNode(root); cout << endl;",
+        "if (!root->leaf) { for (int i = 0; i <= root->n; i++) printTree(root->child[i], level + 1); } }",
+        "// ======================== // SECTION 3: Rotations // ========================",
+        "RNode(int v) { value = v; left = right = NULL; } };",
+        "RNode* rightRotate(RNode* root) { RNode* x = root->left; root->left = x->right; x->right = root; return x; }",
+        "RNode* leftRotate(RNode* root) { RNode* x = root->right; root->right = x->left; x->left = root; return x; }",
+        "// ======================== // SECTION 4: AVL Tree",
+        "// ========================",
+        "AVLNode(int x) { data = x; left = right = NULL; height = 0; } };",
+        "AVLNode* rightRotateAVL(AVLNode* y) {",
+        "AVLNode* x = y->left; AVLNode* T2 = x->right;",
+        "x->right = y; y->left = T2;",
+        "y->height = 1 + maxValue(height(y->left), height(y->right)); x->height = 1 + maxValue(height(x->left), height(x->right));",
+        "return x; }",
+        "AVLNode* leftRotateAVL(AVLNode* x) { AVLNode* y = x->right; AVLNode* T2 = y->left;",
+        "y->left = x; x->right = T2;",
+        "x->height = 1 + maxValue(height(x->left), height(x->right)); y->height = 1 + maxValue(height(y->left), height(y->right));",
+        "return y; }",
+        "AVLNode* insertAVL(AVLNode* root, int key) { if (root == NULL) return new AVLNode(key);",
+        "if (key < root->data) root->left = insertAVL(root->left, key);",
+        "else if (key > root->data) root->right = insertAVL(root->right, key); else return root;",
+        "root->height = 1 + maxValue(height(root->left), height(root->right));",
+        "// LL Case if (bf > 1 && key < root->left->data) return rightRotateAVL(root);",
+        "// RR Case if (bf < -1 && key > root->right->data) return leftRotateAVL(root);",
+        "// LR Case if (bf > 1 && key > root->left->data) { root->left = leftRotateAVL(root->left); return rightRotateAVL(root); }",
+        "// RL Case if (bf < -1 && key < root->right->data) { root->right = rightRotateAVL(root->right); return leftRotateAVL(root); }",
+        "return root; }",
+        "cout << root->data << \" \"; preorderAVL(root->left); preorderAVL(root->right); }",
+        "// ======================== // MAIN MENU // ========================",
+        "cout << \"==============================\\n\"; cout << \"1- Binary Tree Traversals\\n\"; cout << \"2- B-Tree Properties\\n\"; cout << \"3- Tree Rotations\\n\"; cout << \"4- AVL Tree\\n\"; cout << \"==============================\\n\";",
+        "if (choice == 1) {",
+        "cout << \"Preorder: \"; preorder(root); cout << endl;",
+        "cout << \"Inorder: \"; inorder(root); cout << endl;",
+        "cout << \"Postorder: \"; postorder(root); cout << endl; }",
+        "else if (choice == 2) {",
+        "cout << \"maxKeys = \" << maxKeys << endl; cout << \"minKeys = \" << minKeys << endl; cout << \"maxChildren = \" << maxChildren << endl; cout << \"minChildren = \" << minChildren << endl;",
+        "BNode* root = new BNode(m, true); root->n = 2;",
+        "root->keys[0] = 10; root->keys[1] = 20;",
+        "cout << \"Tree structure:\\n\"; printTree(root); }",
+        "else if (choice == 3) { RNode* root = new RNode(30); root->left = new RNode(20); root->left->left = new RNode(10);",
+        "cout << \"Before rotation: \"; preorderR(root); cout << endl;",
+        "root = rightRotate(root); cout << \"After right rotation: \"; preorderR(root); cout << endl;",
+        "root = leftRotate(root); cout << \"After left rotation: \"; preorderR(root); cout << endl; }",
+        "else if (choice == 4) { AVLNode* root = NULL;",
+        "for (int i = 0; i < 6; i++) { root = insertAVL(root, values[i]); }",
+        "cout << \"AVL Preorder: \"; preorderAVL(root); cout << endl; }",
+        "return 0; }"
+      ]
+    }
+  ]
+}

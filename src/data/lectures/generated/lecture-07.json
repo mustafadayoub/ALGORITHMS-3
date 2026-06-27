@@ -1,0 +1,509 @@
+{
+  "id": "lecture-07",
+  "num": "07",
+  "slug": "btree",
+  "title": "المحاضرة 7 — برمجة B-Tree",
+  "blocks": [
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "#include <iostream>\n#include <cmath>\nusing namespace std;\nint main() {\n    int m;\n    cout << \"Enter the order of B-Tree m: \";\n    cin >> m;\n    int maxKeys = m - 1;\n    int minKeys = ceil(m / 2.0) - 1;\n    int maxChildren = m;\n    int minChildren = ceil(m / 2.0);"
+    },
+    {
+      "type": "exercise",
+      "title": "التمرين",
+      "body": [
+        "Tree من الرتبة m.  ثم يحسب ويطبع القيم الآتية:",
+        "ثم اختبر البرنامج عند القيم :"
+      ],
+      "solution": [
+        "اكتب برنامج ا بلغة                    C++ يقرأ رتبة شجرة B-Tree وهي m، اعتمد القوانين الخاصة بشجرة  B-",
+        "maxKeys minKeys maxChildren minChildren",
+        "m = 3 m = 4 m = 5",
+        "cout << \"\\nFor B-Tree of order m = \" << m << endl; cout << \"maxKeys     = \" << maxKeys << endl; cout << \"minKeys     = \" << minKeys << endl; cout << \"maxChildren = \" << maxChildren << endl; cout << \"minChildren = \" << minChildren << endl; return 0; }"
+      ]
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "#include <iostream>\nusing namespace std;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "const int M = 3;              // رتبة شجرة  B-Tree\nconst int MAX_KEYS = M - 1;   // أكبر عدد مفاتيح2"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "struct Node {\n    int keys[M];              // نستخدم M مؤقت ا للسماح بحدوث                     overflow قبل الانقسام\n    Node* child[M + 1];       // الأبناء\n    int n;                    // عدد المفاتيح الحالية\n    bool leaf;                // هل العقدة ورقة؟"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    Node(bool isLeaf) {\n        leaf = isLeaf;\n        n = 0;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void printNode(Node* node) {\n    cout << \"[ \";\n    for (int i = 0; i < node->n; i++) {"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void printTree(Node* root, int level = 0) {\n    if (root == NULL) return;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void insertInNode(Node* node, int key) {\n    int i = node->n - 1;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void splitChild(Node* parent, int index) {\n    Node* fullChild = parent->child[index];"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    Node* newChild = new Node(fullChild->leaf);"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    int middleKey = fullChild->keys[1];"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void insertNonFull(Node* node, int key) {\n    int i = node->n - 1;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void insert(Node*& root, int key) {\n    // إذا كانت الشجرة فارغة\n    if (root == NULL) {\n        root = new Node(true);\n        root->keys[0] = key;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "        Node* newRoot = new Node(false);"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "int main() {\n    Node* root = NULL;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    int values[] = {20, 10, 30, 5, 15, 25, 35, 12};\n    int size = 8;"
+    },
+    {
+      "type": "exercise",
+      "title": "التمرين",
+      "body": [
+        "القيم المراد إدراجها :",
+        "عند m = 3:"
+      ],
+      "solution": [
+        "نف ذ برنامج ا مبس ط ا بلغة                            C++ لإدراج القيم الآتية في شجرة B-Tree من الرتبة : m = 3 ثم اطبع مستويات الشجرة Level Order بعد انتهاء عملية الإدراج .",
+        "20, 10, 30, 5, 15, 25, 35, 12 ;",
+        "for (int i = 0; i < M + 1; i++) { child[i] = NULL; } } };",
+        "// طباعة عقدة واحدة",
+        "cout << node->keys[i] << \" \"; } cout << \"]\"; }",
+        "// طباعة الشجرة حسب المستويات",
+        "cout << \"Level \" << level << \" : \"; printNode(root); cout << endl;",
+        "if (!root->leaf) { for (int i = 0; i <= root->n; i++) { printTree(root->child[i], level + 1); } } }",
+        "// ترتيب المفاتيح داخل العقدة بعد الإدراج",
+        "// نحرك المفاتيح الأكبر من المفتاح الجديد خطوة إلى اليمين while (i >= 0 && node->keys[i] > key) { node->keys[i + 1] = node->keys[i]; i--; }",
+        "// نضع المفتاح الجديد في مكانه الصحيح node->keys[i + 1] = key; node->n++; }",
+        "// تقسيم الابن الممتلئ",
+        "// إنشاء عقدة جديدة ستأخذ الجزء الأيمن من الابن الممتلئ",
+        "العقدة الممتلئة مؤقت ا تحتوي على                                 3 مفاتيح: [ key0 | key1 | key2 ]",
+        "المفتاح الأوسط key1 يصعد إلى الأب key0 يبقى في العقدة اليسرى key2 ينتقل إلى العقدة اليمنى /*",
+        "// العقدة الجديدة تأخذ المفتاح الثالث newChild->keys[0] = fullChild->keys[2]; newChild->n = 1;",
+        "// العقدة القديمة تبقى فيها أول قيمة فقط fullChild->n = 1;",
+        "//إذا لم يكن الابن ورقة، ننقل الأبناء المناسبين if (!fullChild->leaf) { newChild->child[0] = fullChild->child[2]; newChild->child[1] = fullChild->child[3]; }",
+        "// نحرك أبناء الأب لإفساح مكان للابن الجديد for (int i = parent->n; i >= index + 1; i--) { parent->child[i + 1] = parent->child[i]; }",
+        "parent->child[index + 1] = newChild;",
+        "// نحرك مفاتيح الأب لإفساح مكان للمفتاح الصاعد for (int i = parent->n - 1; i >= index; i--) { parent->keys[i + 1] = parent->keys[i]; }",
+        "// إدخال المفتاح الأوسط في الأب",
+        "parent->keys[index] = middleKey; parent->n++; }",
+        "// إدراج مفتاح في عقدة غير ممتلئة",
+        "// إذا كانت العقدة ورقة، ندرج المفتاح فيها مباشرة if (node->leaf) { insertInNode(node, key); } else { // نحدد الابن المناسب الذي يجب النزول إليه while (i >= 0 && key < node->keys[i]) { i--; }",
+        "i++;",
+        "//إذا كان الابن ممتلئ ا، نقسمه أولا if (node->child[i]->n == M) { splitChild(node, i);",
+        "// بعد الانقسام قد يتغير الابن المناسب if (key > node->keys[i]) { i++; } }",
+        "insertNonFull(node->child[i], key); } }",
+        "// دالة الإدراج الأساسية",
+        "root->n = 1; return; }",
+        "// ندخل المفتاح في الجذر insertInNode(root, key);",
+        "// إذا حدث overflow في الجذر if (root->n == M) {",
+        "newRoot->child[0] = root;",
+        "// تقسيم الجذر القديم splitChild(newRoot, 0);",
+        "root = newRoot; } }",
+        "cout << \"Inserting values into B-Tree of order m = 3\\n\\n\";",
+        "for (int i = 0; i < size; i++) { cout << \"Insert: \" << values[i] << endl; insert(root, values[i]); }",
+        "cout << \"\\nFinal B-Tree Level Order:\\n\"; printTree(root);",
+        "return 0; }"
+      ]
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "SplitResult insertRec(BTreeNode* node, int key) {\n    if (node->leaf) {\n        node->keys.push_back(key); // Error: المفاتيح قد لا تبقى مرتبة\n    } else {\n        int i = 0;\n        while (i < node->keys.size() && key > node->keys[i]) i++;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "SplitResult insertRec(BTreeNode* node, int key) {\n    if (node->leaf) {\n        // إدراج المفتاح في مكانه الصحيح حتى تبقى المفاتيح مرتبة\n        auto pos = lower_bound(node->keys.begin(), node->keys.end(), key);\n        node->keys.insert(pos, key);\n    }"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "        int i = 0;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "        SplitResult result = insertRec(node->children[i], key);"
+    },
+    {
+      "type": "exercise",
+      "title": "التمرين",
+      "body": [],
+      "solution": [
+        "يحتوي الكود الآتي على أخطاء منطقية تؤدي إلى إدراج غير صحيح في شجرة B-Tree.",
+        "حد د الأخطاء الموجودة في الكود، ثم اكتب التصحيح المناسب لها                                                           .",
+        "insertRec(node->children[i], key); // Error: يتجاهل نتيجة split القادمة من الابن }",
+        "if (node->keys.size() > maxKeys) return splitNode(node);",
+        "return {false, 0, nullptr}; }",
+        "else {",
+        "// تحديد الابن المناسب للنزول إليه while (i < node->keys.size() && key > node->keys[i]) { i++; }",
+        "// استقبال نتيجة الإدراج في الابن",
+        "// إذا حدث split في الابن، يجب تحديث الأب if (result.didSplit) { node->keys.insert(node->keys.begin() + i, result.promotedKey); node->children.insert(node->children.begin() + i + 1, result.rightNode); } }",
+        "// إذا تجاوز عدد المفاتيح الحد الأعلى، نقسم العقدة if (node->keys.size() > maxKeys) { return splitNode(node); }",
+        "// لم يحدث split",
+        "return {false, 0, nullptr}; }"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "التمرين",
+      "body": [],
+      "solution": []
+    },
+    {
+      "type": "exercise",
+      "title": "تمرين شامل: بناء برنامج كامل لإدراج القيم في  B-Tree",
+      "body": [],
+      "solution": [
+        "اكتب برنامج ا بلغة                   C++ يقرأ رتبة شجرة B-Tree وهي m، ثم يقرأ عدد القيم المراد إدراجها n، وبعد ذلك يقرأ القيم ويدر جها في الشجرة بالترتيب المعطى                                                  . يجب أن ينف ذ البرنامج المتطلبات الآتية                                      :"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "الطلب الأول:",
+      "body": [],
+      "solution": [
+        "استدعاء المكتبات اللازمة، وتعريف بنية العقدة BTreeNode بحيث تحتوي على: keys: لتخزين مفاتيح العقدة . children: لتخزين أبناء العقدة . leaf: لتحديد هل العقدة ورقة أم عقدة داخلية ."
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "الطلب الثاني:",
+      "body": [
+        "تعريف الصنف BTree، بحيث يحتوي على:",
+        "مع كتابة دوال لحساب وطباعة خصائص الشجرة :"
+      ],
+      "solution": [
+        "root: جذر الشجرة . m: رتبة شجرة B-Tree.",
+        "maxKeys minKeys maxChildren minChildren"
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "الطلب الثالث:",
+      "body": [],
+      "solution": [
+        "كتابة دالة الإدراج insert لإدراج القيم في شجرة B-Tree."
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "الطلب الرابع :",
+      "body": [],
+      "solution": [
+        "كتابة الدالة insertInternal لمعالجة الإدراج داخل العقد، سواء كانت العقدة ورقة أو عقدة داخلية ."
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "الطلب الخامس:",
+      "body": [],
+      "solution": [
+        "كتابة الدالة splitNode لمعالجة حالة الامتلاءoverflow، وتنفيذ عملية الانقسامsplit، مع رفع المفتاح الأوسط إلى العقدة الأب ."
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "الطلب السادس:",
+      "body": [],
+      "solution": [
+        "كتابة الدالة printLevelOrder لطباعة مستويات الشجرة Level Order بعد كل عملية إدراج ."
+      ]
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "#include <vector>\n#include <queue>\n#include <cmath>\nusing namespace std;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "struct BTreeNode {\n    vector<int> keys;               // لتخزين مفاتيح العقدة\n    vector<BTreeNode*> children;    // لتخزين أبناء العقدة\n    bool leaf;                      // true إذا كانت العقدة ورقة"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "struct SplitResult {\n    bool didSplit;          // هل حدث انقسام؟\n    int promotedKey;        // المفتاح الذي سيصعد إلى الأب\n    BTreeNode* rightNode;   // العقدة اليمنى الجديدة الناتجة عن الانقسام\n};"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "class BTree {"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    int m;             // رتبة الشجرة"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    int maxKeys() {\n        return m - 1;\n    }"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    int minKeys() {\n        return (int)ceil(m / 2.0) - 1;\n    }"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    int maxChildren() {\n        return m;\n    }"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    int minChildren() {\n        return (int)ceil(m / 2.0);\n    }"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    void printProperties() {\n        cout << \"\\nB-Tree Properties:\\n\";\n        cout << \"Order m       = \" << m << endl;\n        cout << \"maxKeys       = \" << maxKeys() << endl;\n        cout << \"minKeys       = \" << minKeys() << endl;\n        cout << \"maxChildren   = \" << maxChildren() << endl;\n        cout << \"minChildren   = \" << minChildren() << endl;\n        cout << \"-----------------------------\\n\";"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    void insert(int key) {\n        // إذا كانت الشجرة فارغة\n        if (root == NULL) {\n            root = new BTreeNode(true);\n            root->keys.push_back(key);\n            return;\n        }"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "        SplitResult result = insertInternal(root, key);"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    SplitResult insertInternal(BTreeNode* node, int key) {\n        // إذا كانت العقدة ورقة، ندرج المفتاح فيها مباشرة بشكل مرتب\n        if (node->leaf) {\n            insertKeySorted(node, key);\n        }\n        else {"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "            int i = 0;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "            SplitResult childResult = insertInternal(node->children[i], key);"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "        SplitResult result;\n        result.didSplit = false;\n        result.promotedKey = 0;\n        result.rightNode = NULL;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    void insertKeySorted(BTreeNode* node, int key) {"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "        int i = 0;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    SplitResult splitNode(BTreeNode* node) {\n        SplitResult result;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "        int midIndex = node->keys.size() / 2;\n        int promotedKey = node->keys[midIndex];"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    void printNode(BTreeNode* node) {\n        cout << \"[ \";\n        for (int i = 0; i < (int)node->keys.size(); i++) {\n            cout << node->keys[i] << \" \";\n        }\n        cout << \"]\";\n    }"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    void printLevelOrder() {\n        if (root == NULL) {\n            cout << \"Tree is empty.\\n\";\n            return;\n        }"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "        int level = 0;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "            int levelSize = q.size();"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "int main() {\n    int m, n;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "        int value;\n        cin >> value;"
+    },
+    {
+      "type": "exercise",
+      "title": "الطلب السابع:",
+      "body": [
+        "كتابة الدالة main بحيث تقوم بما يأتي:",
+        "• قراءة رتبة الشجرة m.",
+        "• قراءة عدد القيم n.",
+        "• إنشاء شجرة B-Tree.",
+        "• طباعة خصائص الشجرة .",
+        "• قراءة القيم وإدراجها بالترتيب .",
+        "• طباعة مستويات الشجرة  Level Order بعد كل إدراج .",
+        "مدخلات مقترحة للاختبار :",
+        "private:",
+        "public:"
+      ],
+      "solution": [
+        "m = 4 values = 5 3 21 9 1 7 10 12 4 8",
+        "include <iostream>",
+        "// بنية العقدة في شجرة B-Tree",
+        "BTreeNode(bool isLeaf) { leaf = isLeaf; } };",
+        "// بنية تمثل نتيجة عملية الانقسام Split",
+        "// صنف شجرة B-Tree",
+        "BTreeNode* root;   // جذر الشجرة",
+        "// الباني Constructor BTree(int order) {",
+        "m = order; root = NULL; }",
+        "// أكبر عدد مفاتيح في العقدة",
+        "// أقل عدد مفاتيح في العقدة، ما عدا الجذر",
+        "// أكبر عدد أبناء في العقدة",
+        "// أقل عدد أبناء في العقدة، ما عدا الجذر",
+        "// طباعة خصائص الشجرة",
+        "// دالة الإدراج الأساسية",
+        "// إدراج المفتاح بدء ا من الجذر",
+        "// إذا انقسم الجذر، يجب إنشاء جذر جديد if (result.didSplit) { BTreeNode* newRoot = new BTreeNode(false);",
+        "newRoot->keys.push_back(result.promotedKey); newRoot->children.push_back(root); newRoot->children.push_back(result.rightNode);",
+        "root = newRoot; } }",
+        "// دالة إدراج مفتاح داخل عقدة مناسبة",
+        "//تحديد الابن المناسب للنزول إليه",
+        "while (i < (int)node->keys.size() && key > node->keys[i]) { i++; }",
+        "// إدراج المفتاح في الابن المناسب",
+        "// إذا حدث split في الابن، يجب إدخال المفتاح الصاعد في العقدة الحالية if (childResult.didSplit) { node->keys.insert(node->keys.begin() + i, childResult.promotedKey); node->children.insert(node->children.begin() + i + 1, childResult.rightNode); } }",
+        "// إذا تجاوز عدد المفاتيح الحد الأعلى، نطبق split if ((int)node->keys.size() > maxKeys()) { return splitNode(node); }",
+        "// إذا لم يحدث split",
+        "return result; }",
+        "// إدراج مفتاح في العقدة مع الحفاظ على الترتيب التصاعدي",
+        "while (i < (int)node->keys.size() && node->keys[i] < key) { i++; }",
+        "node->keys.insert(node->keys.begin() + i, key); }",
+        "// دالة تقسيم العقدة عند حدوث Overflow",
+        "// إنشاء عقدة جديدة للجزء الأيمن BTreeNode* rightNode = new BTreeNode(node->leaf);",
+        "// نقل المفاتيح التي بعد المفتاح الأوسط إلى العقدة اليمنى for (int i = midIndex + 1; i < (int)node->keys.size(); i++) { rightNode->keys.push_back(node->keys[i]); }",
+        "// حذف المفتاح الأوسط والمفاتيح التي بعده من العقدة الأصلية node->keys.erase(node->keys.begin() + midIndex, node->keys.end());",
+        "// إذا لم تكن العقدة ورقة، ننقل الأبناء المناسبين أيض ا if (!node->leaf) { for (int i = midIndex + 1; i < (int)node->children.size(); i++) { rightNode->children.push_back(node->children[i]); }",
+        "node->children.erase(node->children.begin() + midIndex + 1, node->children.end()); }",
+        "result.didSplit = true; result.promotedKey = promotedKey; result.rightNode = rightNode;",
+        "return result; }",
+        "// طباعة عقدة واحدة",
+        "// طباعة الشجرة حسب المستويات Level Order",
+        "queue<BTreeNode*> q; q.push(root);",
+        "while (!q.empty()) {",
+        "cout << \"Level \" << level << \" : \";",
+        "for (int i = 0; i < levelSize; i++) { BTreeNode* current = q.front(); q.pop();",
+        "printNode(current); cout << \" \";",
+        "if (!current->leaf) { for (int j = 0; j < (int)current->children.size(); j++) { q.push(current->children[j]); } } }",
+        "cout << endl; level++; } } };",
+        "cout << \"Enter B-Tree order m: \"; cin >> m;",
+        "cout << \"Enter number of values n: \"; cin >> n;",
+        "BTree tree(m);",
+        "tree.printProperties();",
+        "cout << \"Enter the values:\\n\";",
+        "for (int i = 0; i < n; i++) {",
+        "cout << \"\\nInsert: \" << value << endl;",
+        "tree.insert(value);",
+        "cout << \"B-Tree after insertion:\\n\"; tree.printLevelOrder();",
+        "cout << \"-----------------------------\\n\"; }",
+        "return 0; }"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{'index': 1, 'name': 'عملي المحاضرة 1 خوارزميات 4.pdf', 'exists': True, 'pages': 10, 'chars': 6987}
+{'index': 2, 'name': 'عملي المحاضرة 2 خوارزميات 4.pdf', 'exists': True, 'pages': 12, 'chars': 7116}
+{'index': 3, 'name': 'عملي المحاضرة 3 خوارزميات  4.pdf', 'exists': True, 'pages': 12, 'chars': 7317}
+{'index': 4, 'name': 'عملي المحاضرة 4 خوارزميات 4.pdf', 'exists': True, 'pages': 17, 'chars': 9132}
+{'index': 5, 'name': 'عملي المحاضرة 5 خوارزميات 4.pdf', 'exists': True, 'pages': 15, 'chars': 7516}
+{'index': 6, 'name': 'عملي المحاضرة 6_برمجة خوارزميات 4.pdf', 'exists': True, 'pages': 10, 'chars': 7978}
+{'index': 7, 'name': 'عملي المحاضرة 7 خوارزميات 4.pdf', 'exists': True, 'pages': 23, 'chars': 20095}
+{'index': 8, 'name': 'عملي المحاضرة 8 _خوارزميات 4.pdf', 'exists': True, 'pages': 15, 'chars': 24299}
+{'index': 9, 'name': 'عملي_المحاضرة_7_خوارزميات_4_splay_tree_1.pdf', 'exists': True, 'pages': 8, 'chars': 6031}
+{'index': 10, 'name': 'عملي  المحاضرة 8 red black (1).pdf', 'exists': True, 'pages': 10, 'chars': 7324}
+{'index': 11, 'name': 'الامتحان العملي كود.pdf', 'exists': True, 'pages': 11, 'chars': 7316}

@@ -1,0 +1,732 @@
+# عملي المحاضرة 7 خوارزميات 4.pdf
+
+--- Page 1 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+التمرين   
+اكتب برنامج ا بلغة                    C++ يقرأ رتبة شجرة B-Tree وهي m، اعتمد القوانين الخاصة بشجرة  B-
+Tree من الرتبة m.  ثم يحسب ويطبع القيم الآتية: 
+maxKeys 
+minKeys 
+maxChildren 
+minChildren 
+ثم اختبر البرنامج عند القيم : 
+m = 3 
+m = 4 
+m = 5 
+#include <iostream> 
+#include <cmath> 
+using namespace std; 
+int main() { 
+    int m; 
+    cout << "Enter the order of B-Tree m: "; 
+    cin >> m; 
+    int maxKeys = m - 1; 
+    int minKeys = ceil(m / 2.0) - 1; 
+    int maxChildren = m; 
+    int minChildren = ceil(m / 2.0); 
+ 
+
+--- Page 2 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+    cout << "\nFor B-Tree of order m = " << m << endl; 
+    cout << "maxKeys     = " << maxKeys << endl; 
+    cout << "minKeys     = " << minKeys << endl; 
+    cout << "maxChildren = " << maxChildren << endl; 
+    cout << "minChildren = " << minChildren << endl; 
+    return 0; 
+} 
+ التمرين 
+ 
+نف ذ برنامج ا مبس ط ا بلغة                            C++ لإدراج القيم الآتية في شجرة B-Tree من الرتبة : 
+m = 3 
+ثم اطبع مستويات الشجرة Level Order بعد انتهاء عملية الإدراج . 
+القيم المراد إدراجها : 
+20, 10, 30, 5, 15, 25, 35, 12 
+; 
+#include <iostream> 
+using namespace std; 
+ 
+const int M = 3;              // رتبة شجرة  B-Tree 
+const int MAX_KEYS = M - 1;   // أكبر عدد مفاتيح2  
+ 
+
+--- Page 3 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+struct Node { 
+    int keys[M];              // نستخدم M مؤقت ا للسماح بحدوث                     overflow قبل الانقسام 
+    Node* child[M + 1];       // الأبناء 
+    int n;                    // عدد المفاتيح الحالية 
+    bool leaf;                // هل العقدة ورقة؟ 
+ 
+    Node(bool isLeaf) { 
+        leaf = isLeaf; 
+        n = 0; 
+ 
+        for (int i = 0; i < M + 1; i++) { 
+            child[i] = NULL; 
+        } 
+    } 
+}; 
+ 
+// طباعة عقدة واحدة 
+void printNode(Node* node) { 
+    cout << "[ "; 
+    for (int i = 0; i < node->n; i++) { 
+
+--- Page 4 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+        cout << node->keys[i] << " "; 
+    } 
+    cout << "]"; 
+} 
+ 
+// طباعة الشجرة حسب المستويات  
+void printTree(Node* root, int level = 0) { 
+    if (root == NULL) return; 
+ 
+    cout << "Level " << level << " : "; 
+    printNode(root); 
+    cout << endl; 
+ 
+    if (!root->leaf) { 
+        for (int i = 0; i <= root->n; i++) { 
+            printTree(root->child[i], level + 1); 
+        } 
+    } 
+} 
+ 
+
+--- Page 5 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+// ترتيب المفاتيح داخل العقدة بعد الإدراج  
+void insertInNode(Node* node, int key) { 
+    int i = node->n - 1; 
+ 
+    // نحرك المفاتيح الأكبر من المفتاح الجديد خطوة إلى اليمين 
+    while (i >= 0 && node->keys[i] > key) { 
+        node->keys[i + 1] = node->keys[i]; 
+        i--; 
+    } 
+ 
+    // نضع المفتاح الجديد في مكانه الصحيح 
+    node->keys[i + 1] = key; 
+    node->n++; 
+} 
+ 
+// تقسيم الابن الممتلئ 
+void splitChild(Node* parent, int index) { 
+    Node* fullChild = parent->child[index]; 
+ 
+    // إنشاء عقدة جديدة ستأخذ الجزء الأيمن من الابن الممتلئ  
+
+--- Page 6 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+    Node* newChild = new Node(fullChild->leaf); 
+ 
+    /* 
+        عند m = 3: 
+        العقدة الممتلئة مؤقت ا تحتوي على                                 3 مفاتيح:  
+        [ key0 | key1 | key2 ] 
+ 
+        المفتاح الأوسط key1 يصعد إلى الأب 
+        key0 يبقى في العقدة اليسرى 
+        key2 ينتقل إلى العقدة اليمنى 
+    /* 
+ 
+    int middleKey = fullChild->keys[1]; 
+ 
+    // العقدة الجديدة تأخذ المفتاح الثالث 
+    newChild->keys[0] = fullChild->keys[2]; 
+    newChild->n = 1; 
+ 
+    // العقدة القديمة تبقى فيها أول قيمة فقط 
+    fullChild->n = 1; 
+
+--- Page 7 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+ 
+     //إذا لم يكن الابن ورقة، ننقل الأبناء المناسبين 
+    if (!fullChild->leaf) { 
+        newChild->child[0] = fullChild->child[2]; 
+        newChild->child[1] = fullChild->child[3]; 
+    } 
+ 
+    // نحرك أبناء الأب لإفساح مكان للابن الجديد 
+    for (int i = parent->n; i >= index + 1; i--) { 
+        parent->child[i + 1] = parent->child[i]; 
+    } 
+ 
+    parent->child[index + 1] = newChild; 
+ 
+    // نحرك مفاتيح الأب لإفساح مكان للمفتاح الصاعد 
+    for (int i = parent->n - 1; i >= index; i--) { 
+        parent->keys[i + 1] = parent->keys[i]; 
+    } 
+ 
+    // إدخال المفتاح الأوسط في الأب 
+
+--- Page 8 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+    parent->keys[index] = middleKey; 
+    parent->n++; 
+} 
+ 
+// إدراج مفتاح في عقدة غير ممتلئة  
+void insertNonFull(Node* node, int key) { 
+    int i = node->n - 1; 
+ 
+    // إذا كانت العقدة ورقة، ندرج المفتاح فيها مباشرة  
+    if (node->leaf) { 
+        insertInNode(node, key); 
+    }  
+    else { 
+        // نحدد الابن المناسب الذي يجب النزول إليه 
+        while (i >= 0 && key < node->keys[i]) { 
+            i--; 
+        } 
+ 
+        i++; 
+ 
+
+--- Page 9 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+         //إذا كان الابن ممتلئ ا، نقسمه أولا                                    
+        if (node->child[i]->n == M) { 
+            splitChild(node, i); 
+ 
+            // بعد الانقسام قد يتغير الابن المناسب 
+            if (key > node->keys[i]) { 
+                i++; 
+            } 
+        } 
+ 
+        insertNonFull(node->child[i], key); 
+    } 
+} 
+ 
+// دالة الإدراج الأساسية  
+void insert(Node*& root, int key) { 
+    // إذا كانت الشجرة فارغة  
+    if (root == NULL) { 
+        root = new Node(true); 
+        root->keys[0] = key; 
+
+--- Page 10 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+        root->n = 1; 
+        return; 
+    } 
+ 
+    // ندخل المفتاح في الجذر 
+    insertInNode(root, key); 
+ 
+    // إذا حدث overflow في الجذر 
+    if (root->n == M) { 
+        Node* newRoot = new Node(false); 
+ 
+        newRoot->child[0] = root; 
+ 
+        // تقسيم الجذر القديم 
+        splitChild(newRoot, 0); 
+ 
+        root = newRoot; 
+    } 
+} 
+ 
+
+--- Page 11 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+int main() { 
+    Node* root = NULL; 
+ 
+    int values[] = {20, 10, 30, 5, 15, 25, 35, 12}; 
+    int size = 8; 
+ 
+    cout << "Inserting values into B-Tree of order m = 3\n\n"; 
+ 
+    for (int i = 0; i < size; i++) { 
+        cout << "Insert: " << values[i] << endl; 
+        insert(root, values[i]); 
+    } 
+ 
+    cout << "\nFinal B-Tree Level Order:\n"; 
+    printTree(root); 
+ 
+    return 0; 
+} 
+التمرين 
+يحتوي الكود الآتي على أخطاء منطقية تؤدي إلى إدراج غير صحيح في شجرة B-Tree. 
+
+--- Page 12 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+حد د الأخطاء الموجودة في الكود، ثم اكتب التصحيح المناسب لها                                                           . 
+SplitResult insertRec(BTreeNode* node, int key) { 
+    if (node->leaf) { 
+        node->keys.push_back(key); // Error: المفاتيح قد لا تبقى مرتبة  
+    } else { 
+        int i = 0; 
+        while (i < node->keys.size() && key > node->keys[i]) i++; 
+ 
+        insertRec(node->children[i], key);  
+        // Error: يتجاهل نتيجة split القادمة من الابن 
+    } 
+ 
+    if (node->keys.size() > maxKeys) 
+        return splitNode(node); 
+ 
+    return {false, 0, nullptr}; 
+} 
+================================================ 
+ 
+SplitResult insertRec(BTreeNode* node, int key) { 
+    if (node->leaf) { 
+        // إدراج المفتاح في مكانه الصحيح حتى تبقى المفاتيح مرتبة  
+        auto pos = lower_bound(node->keys.begin(), node->keys.end(), key); 
+        node->keys.insert(pos, key); 
+    }  
+
+--- Page 13 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+    else { 
+        int i = 0; 
+ 
+        // تحديد الابن المناسب للنزول إليه 
+        while (i < node->keys.size() && key > node->keys[i]) { 
+            i++; 
+        } 
+ 
+        // استقبال نتيجة الإدراج في الابن  
+        SplitResult result = insertRec(node->children[i], key); 
+ 
+        // إذا حدث split في الابن، يجب تحديث الأب 
+        if (result.didSplit) { 
+            node->keys.insert(node->keys.begin() + i, result.promotedKey); 
+            node->children.insert(node->children.begin() + i + 1, 
+result.rightNode); 
+        } 
+    } 
+ 
+    // إذا تجاوز عدد المفاتيح الحد الأعلى، نقسم العقدة 
+    if (node->keys.size() > maxKeys) { 
+        return splitNode(node); 
+    } 
+ 
+    // لم يحدث split 
+
+--- Page 14 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+    return {false, 0, nullptr}; 
+} 
+التمرين 
+تمرين شامل: بناء برنامج كامل لإدراج القيم في  B-Tree 
+اكتب برنامج ا بلغة                   C++ يقرأ رتبة شجرة B-Tree وهي m، ثم يقرأ عدد القيم المراد إدراجها n، وبعد
+ذلك يقرأ القيم ويدر جها في الشجرة بالترتيب المعطى                                                  . 
+يجب أن ينف ذ البرنامج المتطلبات الآتية                                      : 
+الطلب الأول: 
+استدعاء المكتبات اللازمة، وتعريف بنية العقدة BTreeNode بحيث تحتوي على: 
+keys: لتخزين مفاتيح العقدة . 
+children: لتخزين أبناء العقدة . 
+leaf: لتحديد هل العقدة ورقة أم عقدة داخلية . 
+الطلب الثاني: 
+تعريف الصنف BTree، بحيث يحتوي على: 
+root: جذر الشجرة . 
+m: رتبة شجرة B-Tree. 
+مع كتابة دوال لحساب وطباعة خصائص الشجرة : 
+maxKeys 
+minKeys 
+maxChildren 
+minChildren 
+
+--- Page 15 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+الطلب الثالث: 
+كتابة دالة الإدراج insert لإدراج القيم في شجرة B-Tree. 
+الطلب الرابع : 
+كتابة الدالة insertInternal لمعالجة الإدراج داخل العقد، سواء كانت العقدة ورقة أو عقدة داخلية . 
+الطلب الخامس: 
+كتابة الدالة splitNode لمعالجة حالة الامتلاءoverflow، وتنفيذ عملية الانقسامsplit، مع رفع 
+المفتاح الأوسط إلى العقدة الأب . 
+الطلب السادس: 
+كتابة الدالة printLevelOrder لطباعة مستويات الشجرة Level Order بعد كل عملية إدراج . 
+الطلب السابع: 
+كتابة الدالة main بحيث تقوم بما يأتي: 
+ •قراءة رتبة الشجرة m. 
+• قراءة عدد القيم n. 
+• إنشاء شجرة B-Tree. 
+• طباعة خصائص الشجرة . 
+ •قراءة القيم وإدراجها بالترتيب . 
+ •طباعة مستويات الشجرة  Level Order بعد كل إدراج . 
+مدخلات مقترحة للاختبار : 
+m = 4 
+values = 5 3 21 9 1 7 10 12 4 8 
+ 
+ 
+
+--- Page 16 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+include <iostream> 
+#include <vector> 
+#include <queue> 
+#include <cmath> 
+using namespace std; 
+ 
+// بنية العقدة في شجرة B-Tree 
+struct BTreeNode { 
+    vector<int> keys;               // لتخزين مفاتيح العقدة 
+    vector<BTreeNode*> children;    // لتخزين أبناء العقدة 
+    bool leaf;                      // true إذا كانت العقدة ورقة 
+ 
+    BTreeNode(bool isLeaf) { 
+        leaf = isLeaf; 
+    } 
+}; 
+ 
+// بنية تمثل نتيجة عملية الانقسام Split 
+struct SplitResult { 
+    bool didSplit;          // هل حدث انقسام؟ 
+    int promotedKey;        // المفتاح الذي سيصعد إلى الأب 
+    BTreeNode* rightNode;   // العقدة اليمنى الجديدة الناتجة عن الانقسام 
+}; 
+ 
+// صنف شجرة B-Tree 
+class BTree { 
+private: 
+    BTreeNode* root;   // جذر الشجرة 
+    int m;             // رتبة الشجرة 
+ 
+public: 
+    // الباني Constructor 
+    BTree(int order) { 
+
+--- Page 17 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+        m = order; 
+        root = NULL; 
+    } 
+ 
+    // أكبر عدد مفاتيح في العقدة 
+    int maxKeys() { 
+        return m - 1; 
+    } 
+ 
+    // أقل عدد مفاتيح في العقدة، ما عدا الجذر 
+    int minKeys() { 
+        return (int)ceil(m / 2.0) - 1; 
+    } 
+ 
+    // أكبر عدد أبناء في العقدة 
+    int maxChildren() { 
+        return m; 
+    } 
+ 
+    // أقل عدد أبناء في العقدة، ما عدا الجذر 
+    int minChildren() { 
+        return (int)ceil(m / 2.0); 
+    } 
+ 
+    // طباعة خصائص الشجرة 
+    void printProperties() { 
+        cout << "\nB-Tree Properties:\n"; 
+        cout << "Order m       = " << m << endl; 
+        cout << "maxKeys       = " << maxKeys() << endl; 
+        cout << "minKeys       = " << minKeys() << endl; 
+        cout << "maxChildren   = " << maxChildren() << endl; 
+        cout << "minChildren   = " << minChildren() << endl; 
+        cout << "-----------------------------\n"; 
+
+--- Page 18 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+    } 
+ 
+    // دالة الإدراج الأساسية 
+    void insert(int key) { 
+        // إذا كانت الشجرة فارغة 
+        if (root == NULL) { 
+            root = new BTreeNode(true); 
+            root->keys.push_back(key); 
+            return; 
+        } 
+ 
+        // إدراج المفتاح بدء ا من الجذر                              
+        SplitResult result = insertInternal(root, key); 
+ 
+        // إذا انقسم الجذر، يجب إنشاء جذر جديد 
+        if (result.didSplit) { 
+            BTreeNode* newRoot = new BTreeNode(false); 
+ 
+            newRoot->keys.push_back(result.promotedKey); 
+            newRoot->children.push_back(root); 
+            newRoot->children.push_back(result.rightNode); 
+ 
+            root = newRoot; 
+        } 
+    } 
+ 
+    // دالة إدراج مفتاح داخل عقدة مناسبة 
+    SplitResult insertInternal(BTreeNode* node, int key) { 
+        // إذا كانت العقدة ورقة، ندرج المفتاح فيها مباشرة بشكل مرتب 
+        if (node->leaf) { 
+            insertKeySorted(node, key); 
+        } 
+        else { 
+
+--- Page 19 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+             //تحديد الابن المناسب للنزول إليه  
+            int i = 0; 
+ 
+            while (i < (int)node->keys.size() && key > node->keys[i]) { 
+                i++; 
+            } 
+ 
+            // إدراج المفتاح في الابن المناسب 
+            SplitResult childResult = insertInternal(node->children[i], key); 
+ 
+            // إذا حدث split في الابن، يجب إدخال المفتاح الصاعد في العقدة الحالية 
+            if (childResult.didSplit) { 
+                node->keys.insert(node->keys.begin() + i, childResult.promotedKey); 
+                node->children.insert(node->children.begin() + i + 1, childResult.rightNode); 
+            } 
+        } 
+ 
+        // إذا تجاوز عدد المفاتيح الحد الأعلى، نطبق split 
+        if ((int)node->keys.size() > maxKeys()) { 
+            return splitNode(node); 
+        } 
+ 
+        // إذا لم يحدث split 
+        SplitResult result; 
+        result.didSplit = false; 
+        result.promotedKey = 0; 
+        result.rightNode = NULL; 
+ 
+        return result; 
+    } 
+ 
+    // إدراج مفتاح في العقدة مع الحفاظ على الترتيب التصاعدي 
+    void insertKeySorted(BTreeNode* node, int key) { 
+
+--- Page 20 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+        int i = 0; 
+ 
+        while (i < (int)node->keys.size() && node->keys[i] < key) { 
+            i++; 
+        } 
+ 
+        node->keys.insert(node->keys.begin() + i, key); 
+    } 
+ 
+    // دالة تقسيم العقدة عند حدوث Overflow 
+    SplitResult splitNode(BTreeNode* node) { 
+        SplitResult result; 
+ 
+        int midIndex = node->keys.size() / 2; 
+        int promotedKey = node->keys[midIndex]; 
+ 
+        // إنشاء عقدة جديدة للجزء الأيمن 
+        BTreeNode* rightNode = new BTreeNode(node->leaf); 
+ 
+        // نقل المفاتيح التي بعد المفتاح الأوسط إلى العقدة اليمنى 
+        for (int i = midIndex + 1; i < (int)node->keys.size(); i++) { 
+            rightNode->keys.push_back(node->keys[i]); 
+        } 
+ 
+        // حذف المفتاح الأوسط والمفاتيح التي بعده من العقدة الأصلية 
+        node->keys.erase(node->keys.begin() + midIndex, node->keys.end()); 
+ 
+        // إذا لم تكن العقدة ورقة، ننقل الأبناء المناسبين أيض ا                                                     
+        if (!node->leaf) { 
+            for (int i = midIndex + 1; i < (int)node->children.size(); i++) { 
+                rightNode->children.push_back(node->children[i]); 
+            } 
+ 
+
+--- Page 21 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+            node->children.erase(node->children.begin() + midIndex + 1, 
+                                 node->children.end()); 
+        } 
+ 
+        result.didSplit = true; 
+        result.promotedKey = promotedKey; 
+        result.rightNode = rightNode; 
+ 
+        return result; 
+    } 
+ 
+    // طباعة عقدة واحدة 
+    void printNode(BTreeNode* node) { 
+        cout << "[ "; 
+        for (int i = 0; i < (int)node->keys.size(); i++) { 
+            cout << node->keys[i] << " "; 
+        } 
+        cout << "]"; 
+    } 
+ 
+    // طباعة الشجرة حسب المستويات Level Order 
+    void printLevelOrder() { 
+        if (root == NULL) { 
+            cout << "Tree is empty.\n"; 
+            return; 
+        } 
+ 
+        queue<BTreeNode*> q; 
+        q.push(root); 
+ 
+        int level = 0; 
+ 
+        while (!q.empty()) { 
+
+--- Page 22 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+            int levelSize = q.size(); 
+ 
+            cout << "Level " << level << " : "; 
+ 
+            for (int i = 0; i < levelSize; i++) { 
+                BTreeNode* current = q.front(); 
+                q.pop(); 
+ 
+                printNode(current); 
+                cout << " "; 
+ 
+                if (!current->leaf) { 
+                    for (int j = 0; j < (int)current->children.size(); j++) { 
+                        q.push(current->children[j]); 
+                    } 
+                } 
+            } 
+ 
+            cout << endl; 
+            level++; 
+        } 
+    } 
+}; 
+ 
+int main() { 
+    int m, n; 
+ 
+    cout << "Enter B-Tree order m: "; 
+    cin >> m; 
+ 
+    cout << "Enter number of values n: "; 
+    cin >> n; 
+ 
+
+--- Page 23 ---
+جامعة الشمال الخاصة 
+كلية الهندسة المعلوماتية  
+                                         م7: عملي خوارزميات وبنى معطيات3                               د. غادة صافي 
+ 
+ 
+    BTree tree(m); 
+ 
+    tree.printProperties(); 
+ 
+    cout << "Enter the values:\n"; 
+ 
+    for (int i = 0; i < n; i++) { 
+        int value; 
+        cin >> value; 
+ 
+        cout << "\nInsert: " << value << endl; 
+ 
+        tree.insert(value); 
+ 
+        cout << "B-Tree after insertion:\n"; 
+        tree.printLevelOrder(); 
+ 
+        cout << "-----------------------------\n"; 
+    } 
+ 
+    return 0; 
+} 

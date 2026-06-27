@@ -1,0 +1,291 @@
+{
+  "id": "lecture-09",
+  "num": "09",
+  "slug": "splay",
+  "title": "ملحق — Splay Tree",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "كود بلغة بايثون يشرح الية بناء شجرة  splay tree"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "#include <iostream>\nusing namespace std;"
+    },
+    {
+      "type": "paragraph",
+      "text": "// تمثل عقدة واحدة في الشجرة"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "struct Node {\n    int value;\n    Node* left;\n    Node* right;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    Node(int v) {\n        value = v;\n        left = NULL;\n        right = NULL;\n    }\n};"
+    },
+    {
+      "type": "paragraph",
+      "text": "// دوران يميني"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "Node* rightRotate(Node* root) {\n    Node* x = root->left;\n    root->left = x->right;\n    x->right = root;\n    return x;\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "// دوران يساري"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "Node* leftRotate(Node* root) {\n    Node* x = root->right;\n    root->right = x->left;\n    x->left = root;"
+    },
+    {
+      "type": "paragraph",
+      "text": "return x; }"
+    },
+    {
+      "type": "paragraph",
+      "text": "// تابع Splay: ينقل العقدة المطلوبة إلى الجذر"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "Node* splay(Node* root, int value) {\n    if (root == NULL || root->value == value)\n        return root;"
+    },
+    {
+      "type": "paragraph",
+      "text": "// القيمة في الفرع الأيسر if (value < root->value) { if (root->left == NULL) return root;"
+    },
+    {
+      "type": "paragraph",
+      "text": "// Zig-Zig if (value < root->left->value) { root->left->left = splay(root->left->left, value); root = rightRotate(root); }"
+    },
+    {
+      "type": "paragraph",
+      "text": "// Zig-Zag else if (value > root->left->value) { root->left->right = splay(root->left->right, value);"
+    },
+    {
+      "type": "paragraph",
+      "text": "if (root->left->right != NULL) root->left = leftRotate(root->left); }"
+    },
+    {
+      "type": "paragraph",
+      "text": "if (root->left == NULL) return root; else"
+    },
+    {
+      "type": "paragraph",
+      "text": "return rightRotate(root); }"
+    },
+    {
+      "type": "paragraph",
+      "text": "// القيمة في الفرع الأيمن else { if (root->right == NULL) return root;"
+    },
+    {
+      "type": "paragraph",
+      "text": "// Zag-Zig if (value < root->right->value) { root->right->left = splay(root->right->left, value);"
+    },
+    {
+      "type": "paragraph",
+      "text": "if (root->right->left != NULL) root->right = rightRotate(root->right); }"
+    },
+    {
+      "type": "paragraph",
+      "text": "// Zag-Zag else if (value > root->right->value) { root->right->right = splay(root->right->right, value); root = leftRotate(root); }"
+    },
+    {
+      "type": "paragraph",
+      "text": "if (root->right == NULL) return root; else return leftRotate(root); } }"
+    },
+    {
+      "type": "paragraph",
+      "text": "// إدراج عنصر جديد"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "Node* insert(Node* root, int value) {\n    if (root == NULL)\n        return new Node(value);"
+    },
+    {
+      "type": "paragraph",
+      "text": "root = splay(root, value);"
+    },
+    {
+      "type": "paragraph",
+      "text": "if (root->value == value) return root;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    Node* newNode = new Node(value);"
+    },
+    {
+      "type": "paragraph",
+      "text": "if (value < root->value) { newNode->right = root; newNode->left = root->left; root->left = NULL; } else { newNode->left = root; newNode->right = root->right; root->right = NULL; }"
+    },
+    {
+      "type": "paragraph",
+      "text": "return newNode; }"
+    },
+    {
+      "type": "paragraph",
+      "text": "// البحث عن عنصر"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "Node* search(Node* root, int value) {\n    root = splay(root, value);"
+    },
+    {
+      "type": "paragraph",
+      "text": "if (root != NULL && root->value == value) cout << \"العنصر موجود endl;"
+    },
+    {
+      "type": "paragraph",
+      "text": "else cout << \"العنصر غير موجودendl;"
+    },
+    {
+      "type": "paragraph",
+      "text": "return root; }"
+    },
+    {
+      "type": "paragraph",
+      "text": "// حذف عنصر"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "Node* deleteNode(Node* root, int value) {\n    if (root == NULL)\n        return NULL;"
+    },
+    {
+      "type": "paragraph",
+      "text": "root = splay(root, value);"
+    },
+    {
+      "type": "paragraph",
+      "text": "if (root->value != value) return root;"
+    },
+    {
+      "type": "paragraph",
+      "text": "if (root->left == NULL) { root = root->right; } else {"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "        Node* rightTree = root->right;\n        root = root->left;\n        root = splay(root, value);\n        root->right = rightTree;\n    }"
+    },
+    {
+      "type": "paragraph",
+      "text": "return root; }"
+    },
+    {
+      "type": "paragraph",
+      "text": "// طباعة Preorder"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "void preorder(Node* root) {"
+    },
+    {
+      "type": "paragraph",
+      "text": "if (root != NULL) { cout << root->value << \" \"; preorder(root->left); preorder(root->right); } }"
+    },
+    {
+      "type": "paragraph",
+      "text": "// البرنامج الرئيسي"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "int main() {\n    Node* root = NULL;"
+    },
+    {
+      "type": "code",
+      "title": "كود",
+      "language": "cpp",
+      "code": "    int values[] = {40, 20, 60, 10, 30, 50, 70};"
+    },
+    {
+      "type": "paragraph",
+      "text": "cout << \"إدراج القيمendl;"
+    },
+    {
+      "type": "paragraph",
+      "text": "for (int i = 0; i < 7; i++) { root = insert(root, values[i]);"
+    },
+    {
+      "type": "paragraph",
+      "text": "cout << \"بعد إدراج  values[i] << \": \"; preorder(root); cout << endl;"
+    },
+    {
+      "type": "paragraph",
+      "text": "cout << \"الجذر الحالي  root->value << endl; cout << \"------------------\" << endl; }"
+    },
+    {
+      "type": "paragraph",
+      "text": "cout << \"\\nالبحث عن 30 :\" << endl; root = search(root, 30);"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "cout << \"الشجرة بعد البحث;\" "
+    },
+    {
+      "type": "paragraph",
+      "text": "preorder(root);"
+    },
+    {
+      "type": "paragraph",
+      "text": "cout << endl; cout << \"الجذر الحالي  root->value << endl;"
+    },
+    {
+      "type": "paragraph",
+      "text": "cout << \"\\nحذف 20 :\" << endl; root = deleteNode(root, 20);"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "cout << \"الشجرة بعد الحذف;\" "
+    },
+    {
+      "type": "paragraph",
+      "text": "preorder(root); cout << endl; cout << \"الجذر الحالي  root->value << endl;"
+    },
+    {
+      "type": "paragraph",
+      "text": "cout << \"\\nالبحث عن 70 :\" << endl; root = search(root, 70);"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "cout << \"الشجرة بعد البحث;\" "
+    },
+    {
+      "type": "paragraph",
+      "text": "preorder(root); cout << endl; cout << \"الجذر الحالي  root->value << endl;"
+    },
+    {
+      "type": "paragraph",
+      "text": "return 0; }"
+    }
+  ]
+}

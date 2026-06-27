@@ -1,0 +1,756 @@
+# عملي المحاضرة 8 _خوارزميات 4.pdf
+
+--- Page 1 ---
+الثالثة السنة – معلوماتية هندسة                                                                                                                 صافي  غادة  .د :إعداد 
+مقرر خوارزميات وبني معطيات 3                                                                                                 عملي محاضرة  8 
+تمارين من غير كود 
+الحذف في شجرة  B-Tree 
+لدينا شجرة B-Tree من الرتبة: 
+m = 5 
+أي أن: 
+maxKeys = 4 
+minKeys = 2 
+لدينا الشجرة الآتية: 
+  
+ 
+نف ذ عمليات الحذف الآتية بالترتيب، مع رسم الشجرة أو كتابة العقد المتأثرة بعد كل عملية                                                                                     : 
+1. احذف المفتاح 15.  
+2. احذف المفتاح 27.  
+3. احذف المفتاح 65.  
+4. احذف المفتاح 92.  
+5. احذف المفتاح 50.  
+6. احذف المفتاح 80.  
+المطلوب في كل خطوة: 
+1. حد د هل المفتاح موجود في ورقة أم في عقدة داخلية                                                 . 
+2. حد د هل الحذف مباشر أم يؤدي إلى نقص                                     Underflow.  
+3. إذا حدث نقص، حد د نوع المعالجة                                : 
+o استلاف من الأخ السابق . 
+o استلاف من الأخ اللاحق . 
+o دمج Merge.  
+4. إذا كان الحذف من عقدة داخلية، حد د هل نستخدم                                              Predecessor أم  Successor.  
+5. اكتب شكل العقد المتأثرة بعد المعالجة . 
+ 
+الحل  
+المعطيات الأساسية  
+
+
+--- Page 2 ---
+الثالثة السنة – معلوماتية هندسة                                                                                                                 صافي  غادة  .د :إعداد 
+مقرر خوارزميات وبني معطيات 3                                                                                                 عملي محاضرة  8 
+بما أن رتبة الشجرة: 
+m = 5 
+إذن: 
+maxKeys = m - 1 = 4 
+وأقل عدد مفاتيح في العقدة غير الجذر: 
+minKeys = ceil(m / 2) - 1 
+minKeys = ceil(5 / 2) - 1 
+minKeys = 3 - 1 = 2 
+إذن أي عقدة غير الجذر يجب أن تحتوي على الأقل على مفتاحين. 
+ 
+الخطوة الأولى: حذف المفتاح 15 
+المفتاح 15 موجود في ورقة: 
+[14 | 15 | 16] 
+بعد الحذف تصبح: 
+[14 | 16] 
+عدد المفاتيح بعد الحذف هو 2، وهو يساوي  minKeys. 
+إذن: 
+لا يحدث  Underflow 
+ونوع المعالجة: 
+حذف مباشر من ورقة  
+ 
+الخطوة الثانية: حذف المفتاح 27 
+المفتاح 27 موجود في الورقة: 
+[23 | 27] 
+بعد الحذف تصبح: 
+[23] 
+عدد المفاتيح أصبح 1، وهذا أقل من minKeys = 2. 
+إذن حدث: 
+Underflow 
+ننظر إلى الأخ السابق: 
+[14 | 16] 
+عدد مفاتيحه 2، أي لا يملك أكثر من minKeys. 
+ننظر إلى الأخ اللاحق ضمن السياق نفسه إن وجد. إذا لم يكن قادر ا على الإعارة، نلجأ إلى الدمج                                                                                        . 
+
+--- Page 3 ---
+الثالثة السنة – معلوماتية هندسة                                                                                                                 صافي  غادة  .د :إعداد 
+مقرر خوارزميات وبني معطيات 3                                                                                                 عملي محاضرة  8 
+نطب ق الدمج مع الأخ السابق ومع مفتاح الأب الفاصل بينهما، وهو المفتاح                                                                   : 
+20 
+العقد قبل الدمج: 
+الأخ السابق[14 | 16] 
+مفتاح الأب20 
+العقدة الحالية[23] 
+بعد الدمج تصبح العقدة الناتجة: 
+[14 | 16 | 20 | 23] 
+وي حذف المفتاح                20 من الأب. 
+إذن نوع المعالجة: 
+دمج Merge 
+ 
+الخطوة الثالثة: حذف المفتاح65 
+المفتاح 65 موجود في الورقة: 
+[65 | 68] 
+بعد الحذف تصبح: 
+[68] 
+عدد المفاتيح أصبح 1، إذن حدث: 
+Underflow 
+ننظر إلى الأخ السابق: 
+[51 | 52] 
+عدد مفاتيحه 2 فقط، فلا يمكن الاستلاف منه. 
+ننظر إلى الأخ اللاحق : 
+[72 | 73] 
+عدد مفاتيحه 2 فقط، فلا يمكن الاستلاف منه أيض ا                              . 
+إذن نلجأ إلى الدمج. 
+نختار الدمج مع الأخ السابق، ومع مفتاح الأب الفاصل، وهو : 
+60 
+العقد قبل الدمج: 
+الأخ السابق[51 | 52] 
+مفتاح الأب60 
+العقدة الحالية[68] 
+بعد الدمج تصبح العقدة الناتجة: 
+[51 | 52 | 60 | 68] 
+
+--- Page 4 ---
+الثالثة السنة – معلوماتية هندسة                                                                                                                 صافي  غادة  .د :إعداد 
+مقرر خوارزميات وبني معطيات 3                                                                                                 عملي محاضرة  8 
+وي حذف المفتاح                60 من الأب الأوسط. 
+إذا كان الأب الأوسط قبل الحذف: 
+[60 | 70 | 75] 
+فبعد حذف 60 منه يصبح: 
+[70 | 75] 
+وهو ما يزال يحقق شرط  minKeys. 
+ 
+الخطوة الرابعة: حذف المفتاح92 
+المفتاح 92 موجود في الورقة: 
+[92 | 93] 
+بعد الحذف تصبح: 
+[93] 
+عدد المفاتيح أصبح 1، إذن حدث: 
+Underflow 
+ننظر إلى الأخ السابق: 
+[81 | 82 | 89] 
+عدد مفاتيحه 3، وهو أكبر من minKeys = 2. 
+إذن يمكن الاستلاف من الأخ السابق. 
+في الاستلاف من الأخ السابق : 
+1. ينزل مفتاح من الأب إلى العقدة الناقصة . 
+2. يصعد أكبر مفتاح من الأخ السابق إلى الأب . 
+الأب الأيمن هو : 
+[90 | 95] 
+المفتاح الفاصل المناسب هو: 
+90 
+الأخ السابق: 
+[81 | 82 | 89] 
+أكبر مفتاح فيه هو: 
+89 
+بعد الاستلاف: 
+الأخ السابق[81 | 82] 
+الأب[89 | 95] 
+العقدة الحالية[90 | 93] 
+
+--- Page 5 ---
+الثالثة السنة – معلوماتية هندسة                                                                                                                 صافي  غادة  .د :إعداد 
+مقرر خوارزميات وبني معطيات 3                                                                                                 عملي محاضرة  8 
+إذن نوع المعالجة: 
+استلاف من الأخ السابق  
+والمفتاح الذي صعد إلى الأب هو: 
+89 
+والمفتاح الذي نزل إلى العقدة الناقصة هو: 
+90 
+ 
+الخطوة الخامسة: حذف المفتاح50 
+المفتاح 50 موجود في عقدة داخلية، وهي الجذر: 
+[50 | 80] 
+عند حذف مفتاح من عقدة داخلية، نبحث أولا  هل يمكن استخدام                                                         Predecessor أو Successor. 
+المفتاح 50 له: 
+• ابن سابق: العقدة اليسرى . 
+• ابن لاحق: العقدة الوسطى  . 
+إذا كان الابن السابق يملك أكثر من  minKeys، نستخدم Predecessor. 
+العقدة اليسرى بعد العمليات السابقة أصبحت تحتوي غالب ا على عدد كاف  من المفاتيح في أحد فروعها، ويمكن اختيار أكبر مفتاح في الجز                                                                                                                              ء الأيسر من  
+50. 
+أكبر مفتاح أصغر من 50 هو: 
+23 
+إذن: 
+Predecessor(50) = 23 
+نستبدل 50 في الجذر بـ 23. 
+فيصبح الجذر: 
+[23 | 80] 
+ثم نحذف 23 من الورقة التي كان موجود ا فيها                                 . 
+بعد حذف  23 من العقدة: 
+[14 | 16 | 20 | 23] 
+تصبح: 
+[14 | 16 | 20] 
+ولا يحدث نقص؛ لأن عدد المفاتيح أصبح 3. 
+إذن نوع المعالجة: 
+حذف من عقدة داخلية باستخدام Predecessor 
+ 
+
+--- Page 6 ---
+الثالثة السنة – معلوماتية هندسة                                                                                                                 صافي  غادة  .د :إعداد 
+مقرر خوارزميات وبني معطيات 3                                                                                                 عملي محاضرة  8 
+الخطوة السادسة: حذف المفتاح80 
+المفتاح 80 موجود في عقدة داخلية، وهي الجذر بعد التعديل: 
+[23 | 80] 
+نبحث عن Predecessor أو Successor. 
+يمكن استخدام Successor إذا كان الابن اللاحق للمفتاح 80 يملك أكثر من minKeys. 
+الابن اللاحق هو الجزء الأيمن، وأصغر مفتاح فيه بعد الخطوات السابقة هو: 
+81 
+إذن: 
+Successor(80) = 81 
+نستبدل 80 في الجذر بـ 81. 
+فيصبح الجذر: 
+[23 | 81] 
+ثم نحذف 81 من الورقة التي كان موجود ا فيها                                 . 
+كانت الورقة : 
+[81 | 82] 
+بعد حذف 81 تصبح: 
+[82] 
+حدث نقص لأن عدد المفاتيح أصبح 1. 
+ننظر إلى الأخ اللاحق: 
+[90 | 93] 
+عدد مفاتيحه 2 فقط، فلا يمكن الاستلاف منه. 
+إذا لم يكن الاستلاف ممكن ا، نلجأ إلى الدمج مع مفتاح الأب المناسب                                                               . 
+نأخذ: 
+العقدة الحالية [82] 
+مفتاح الأب89 
+الأخ اللاحق[90 | 93] 
+بعد الدمج تصبح العقدة الناتجة: 
+[82 | 89 | 90 | 93] 
+وي حذف المفتاح                89 من الأب الأيمن. 
+إذن نوع المعالجة: 
+حذف من عقدة داخلية باستخدام Successor، ثم معالجة نقص بالدمج 
+ 
+تمارين مع كود 
+
+--- Page 7 ---
+الثالثة السنة – معلوماتية هندسة                                                                                                                 صافي  غادة  .د :إعداد 
+مقرر خوارزميات وبني معطيات 3                                                                                                 عملي محاضرة  8 
+رتبة الشجرةm = 5،ولذلك MAX_KEYS = 4  وMIN_KEYS = 2 . 
+الكود1: إنشاء وطباعة شجرةB-Tree  فقط 
+هدف هذا الكود هو فهم شكل العقدة، المفاتيح، والأبناء، مع طباعة الشجرة حسب المستويات. التعليقات داخل الكود مكتوبة بالإنجليزية حتى تظهر بوضوح  
+داخل بيئة C++،أما الشرح التعليمي فموجود بالعربية قبل كل كود.  
+include <iostream> 
+using namespace std; 
+  
+const int M = 5;              // tree order 
+const int MAX_KEYS = M - 1;   // maximum number of keys = 4 
+  
+struct Node { 
+    int keys[MAX_KEYS]; 
+    Node* child[M]; 
+    int n;                    // current number of keys 
+    bool leaf;                // true if this node is a leaf 
+  
+    Node(bool isLeaf) { 
+        leaf = isLeaf; 
+        n = 0; 
+  
+        for (int i = 0; i < M; i++) { 
+            child[i] = nullptr; 
+        } 
+    } 
+}; 
+  
+// Print one node 
+void printNode(Node* node) { 
+    cout << "[ "; 
+    for (int i = 0; i < node->n; i++) { 
+        cout << node->keys[i] << " "; 
+    } 
+    cout << "]"; 
+} 
+  
+// Print the tree level by level 
+void printTree(Node* root, int level = 0) { 
+    if (root == nullptr) return; 
+  
+    cout << "Level " << level << " : "; 
+    printNode(root); 
+    cout << endl; 
+  
+    if (!root->leaf) { 
+        for (int i = 0; i <= root->n; i++) { 
+            printTree(root->child[i], level + 1); 
+        } 
+    } 
+} 
+  
+int main() { 
+    Node* root = new Node(false); 
+    root->n = 2; 
+    root->keys[0] = 50; 
+    root->keys[1] = 80; 
+  
+    Node* left = new Node(true); 
+    left->n = 3; 
+    left->keys[0] = 10; 
+    left->keys[1] = 20; 
+    left->keys[2] = 30; 
+  
+    Node* middle = new Node(true); 
+
+--- Page 8 ---
+الثالثة السنة – معلوماتية هندسة                                                                                                                 صافي  غادة  .د :إعداد 
+مقرر خوارزميات وبني معطيات 3                                                                                                 عملي محاضرة  8 
+    middle->n = 2; 
+    middle->keys[0] = 60; 
+    middle->keys[1] = 70; 
+  
+    Node* right = new Node(true); 
+    right->n = 2; 
+    right->keys[0] = 90; 
+    right->keys[1] = 95; 
+  
+    root->child[0] = left; 
+    root->child[1] = middle; 
+    root->child[2] = right; 
+  
+    cout << "Initial B-Tree:\n"; 
+    printTree(root); 
+  
+    return 0; 
+} 
+شجرة وطباعة  إنشاء  :1 الكود B-Tree فقط 
+التمرين 1  :عد ل الشجرة الموجودة في البرنامج بحيث يصبح الجذر                                                  40  |70]10  |20   |30]50  
+ |60]80  |90]                                                      . 
+التمرين2: أضف ابن ا جديد ا إلى الشجرة بعد تعديل الجذر ليصبح                                                     30  |60  |90]
+أبناء. اكتب القيم المناسبة في كل ابن، ثم اطبع الشجرة وتأكد أن عدد الأبناء يساوي عدد مفاتيح الجذر1. 
+دمج أم  استلاف، مباشر،  حذف المعالجة  هل  وحدد  الورق على الحالة  ارسم  الكود، تشغيل  قبل  :للطالب  ملاحظة. 
+ 
+الكود 2: حذف مفتاح من ورقة دون حدوث نقص 
+يحذف هذا الكود مفتاح ا من عقدة ورقية، ثم يتحقق هل بقي عدد المفاتيح أكبر أو يساوي الحد الأدنى                                                                                             MIN_KEYS أم حدث نقص
+Underflow. 
+#include <iostream> 
+using namespace std; 
+  
+const int M = 5; 
+const int MAX_KEYS = M - 1; 
+const int MIN_KEYS = 2; 
+  
+struct Node { 
+    int keys[MAX_KEYS]; 
+    int n; 
+    bool leaf; 
+  
+    Node(bool isLeaf) { 
+        leaf = isLeaf; 
+        n = 0; 
+    } 
+}; 
+  
+void printNode(Node* node) { 
+    cout << "[ "; 
+    for (int i = 0; i < node->n; i++) { 
+        cout << node->keys[i] << " "; 
+    } 
+    cout << "]\n"; 
+} 
+
+--- Page 9 ---
+الثالثة السنة – معلوماتية هندسة                                                                                                                 صافي  غادة  .د :إعداد 
+مقرر خوارزميات وبني معطيات 3                                                                                                 عملي محاضرة  8 
+  
+// Delete a key from a leaf node 
+void deleteFromLeaf(Node* node, int key) { 
+    int index = -1; 
+  
+    // Search for the key position 
+    for (int i = 0; i < node->n; i++) { 
+        if (node->keys[i] == key) { 
+            index = i; 
+            break; 
+        } 
+    } 
+  
+    if (index == -1) { 
+        cout << "Key not found.\n"; 
+        return; 
+    } 
+  
+    // Shift the following keys one step to the left 
+    for (int i = index + 1; i < node->n; i++) { 
+        node->keys[i - 1] = node->keys[i]; 
+    } 
+  
+    node->n--; 
+  
+    cout << "Deleted key: " << key << endl; 
+  
+    if (node->n < MIN_KEYS) { 
+        cout << "Underflow happened.\n"; 
+    } else { 
+        cout << "No underflow.\n"; 
+    } 
+} 
+  
+int main() { 
+    Node* leaf = new Node(true); 
+  
+    leaf->n = 3; 
+    leaf->keys[0] = 10; 
+    leaf->keys[1] = 20; 
+    leaf->keys[2] = 30; 
+  
+    cout << "Before deletion:\n"; 
+    printNode(leaf); 
+  
+    deleteFromLeaf(leaf, 20); 
+  
+    cout << "After deletion:\n"; 
+    printNode(leaf); 
+  
+    return 0; 
+} 
+نقص حدوث  دون  ورقة من مفتاح حذف :2 الكود 
+يحدث لا لماذا وض ح      .14 المفتاح احذف ثم ،]30|  21|  14|  8[ إلى الورقة محتوى غي ر      :1 التمرين Underflow الحذف بعد. 
+تحقق وهل المتبقية، المفاتيح عدد واكتب الورقة اطبع التنفيذ، بعد .10 احذف ثم ، ]30|  20|  10[ إلى الورقة محتوى غي ر      :2 التمرين 
+شرط MIN_KEYS لا أم. 
+دمج أم  استلاف، مباشر، حذف المعالجة هل وحدد الورق  على الحالة  ارسم الكود، تشغيل قبل  :للطالب  ملاحظة. 
+ 
+ 
+
+--- Page 10 ---
+الثالثة السنة – معلوماتية هندسة                                                                                                                 صافي  غادة  .د :إعداد 
+مقرر خوارزميات وبني معطيات 3                                                                                                 عملي محاضرة  8 
+ 
+ 
+الكود3: حذف من ورقة مع استلاف من الأخ السابق 
+يعرض هذا الكود حالة نقص بعد الحذف، ثم يعالج النقص بالاستلاف من الأخ السابق: ينزل مفتاح من الأب، ويصعد أكبر مفتاح من الأخ السابق.  
+include <iostream> 
+using namespace std; 
+  
+const int MAX_KEYS = 4; 
+const int MIN_KEYS = 2; 
+  
+struct Node { 
+    int keys[MAX_KEYS + 1]; 
+    int n; 
+  
+    Node() { 
+        n = 0; 
+    } 
+}; 
+  
+void printNode(string name, Node* node) { 
+    cout << name << " [ "; 
+    for (int i = 0; i < node->n; i++) { 
+        cout << node->keys[i] << " "; 
+    } 
+    cout << "]\n"; 
+} 
+  
+void deleteKey(Node* node, int key) { 
+    int index = -1; 
+  
+    for (int i = 0; i < node->n; i++) { 
+        if (node->keys[i] == key) { 
+            index = i; 
+            break; 
+        } 
+    } 
+  
+    if (index == -1) return; 
+  
+    for (int i = index + 1; i < node->n; i++) { 
+        node->keys[i - 1] = node->keys[i]; 
+    } 
+  
+    node->n--; 
+} 
+  
+// Borrow from the previous sibling 
+void borrowFromPrevious(Node* parent, Node* leftSibling, Node* current) { 
+    // Shift current keys to the right 
+    for (int i = current->n - 1; i >= 0; i--) { 
+        current->keys[i + 1] = current->keys[i]; 
+    } 
+  
+    // Move the parent key down to current node 
+    current->keys[0] = parent->keys[0]; 
+    current->n++; 
+  
+    // Move the largest key from left sibling up to parent 
+    parent->keys[0] = leftSibling->keys[leftSibling->n - 1]; 
+  
+    // Remove the largest key from left sibling 
+    leftSibling->n--; 
+
+--- Page 11 ---
+الثالثة السنة – معلوماتية هندسة                                                                                                                 صافي  غادة  .د :إعداد 
+مقرر خوارزميات وبني معطيات 3                                                                                                 عملي محاضرة  8 
+  
+    cout << "Borrowed from previous sibling.\n"; 
+} 
+  
+int main() { 
+    Node* parent = new Node(); 
+    Node* leftSibling = new Node(); 
+    Node* current = new Node(); 
+  
+    parent->n = 1; 
+    parent->keys[0] = 20; 
+  
+    leftSibling->n = 3; 
+    leftSibling->keys[0] = 10; 
+    leftSibling->keys[1] = 15; 
+    leftSibling->keys[2] = 18; 
+  
+    current->n = 2; 
+    current->keys[0] = 25; 
+    current->keys[1] = 30; 
+  
+    cout << "Before deletion:\n"; 
+    printNode("Parent:", parent); 
+    printNode("Left sibling:", leftSibling); 
+    printNode("Current node:", current); 
+  
+    deleteKey(current, 25); 
+  
+    cout << "\nAfter deleting 25:\n"; 
+    printNode("Current node:", current); 
+  
+    if (current->n < MIN_KEYS) { 
+        borrowFromPrevious(parent, leftSibling, current); 
+    } 
+  
+    cout << "\nAfter fixing underflow:\n"; 
+    printNode("Parent:", parent); 
+    printNode("Left sibling:", leftSibling); 
+    printNode("Current node:", current); 
+  
+    return 0; 
+} 
+ 
+السابق الأخ من استلاف  مع ورقة  من حذف :3 الكود 
+التمرين 1: عد ل القيم كما يأتي: الأب                              40]10   |20   |30]50   |60]50، ثم طب ق عملية                 
+الاستلاف من الأخ السابق. اكتب شكل الأب والأخ السابق والعقدة الحالية بعد المعالجة. 
+التمرين 2: في الكود نفسه، احذف المفتاح60 بدلا  من        25 في المثال الأصلي. هل تبقى عملية الاستلاف من الأخ السابق صحيحة؟ نف ذ البرنامج، ثم                                                                              
+قارن النتيجة بالقواعد النظرية. 
+ملاحظة للطالب: قبل تشغيل الكود، ارسم الحالة على الورق، وحدد نوع المعالجة المطلوبة: حذف مباشر، استلاف، أم دمج. 
+ 
+الكود 4: حذف من ورقة مع استلاف من الأخ اللاحق 
+يعرض هذا الكود حالة نقص بعد الحذف، ثم يعالج النقص بالاستلاف من الأخ اللاحق: ينزل مفتاح من الأب، ويصعد أصغر مفتاح من الأخ اللاحق.  
+include <iostream> 
+using namespace std; 
+
+--- Page 12 ---
+الثالثة السنة – معلوماتية هندسة                                                                                                                 صافي  غادة  .د :إعداد 
+مقرر خوارزميات وبني معطيات 3                                                                                                 عملي محاضرة  8 
+  
+const int MAX_KEYS = 4; 
+const int MIN_KEYS = 2; 
+  
+struct Node { 
+    int keys[MAX_KEYS + 1]; 
+    int n; 
+  
+    Node() { 
+        n = 0; 
+    } 
+}; 
+  
+void printNode(string name, Node* node) { 
+    cout << name << " [ "; 
+    for (int i = 0; i < node->n; i++) { 
+        cout << node->keys[i] << " "; 
+    } 
+    cout << "]\n"; 
+} 
+  
+void deleteKey(Node* node, int key) { 
+    int index = -1; 
+  
+    for (int i = 0; i < node->n; i++) { 
+        if (node->keys[i] == key) { 
+            index = i; 
+            break; 
+        } 
+    } 
+  
+    if (index == -1) return; 
+  
+    for (int i = index + 1; i < node->n; i++) { 
+        node->keys[i - 1] = node->keys[i]; 
+    } 
+  
+    node->n--; 
+} 
+  
+// Borrow from the next sibling 
+void borrowFromNext(Node* parent, Node* current, Node* rightSibling) { 
+    // Move the parent key down to current node 
+    current->keys[current->n] = parent->keys[0]; 
+    current->n++; 
+  
+    // Move the smallest key from right sibling up to parent 
+    parent->keys[0] = rightSibling->keys[0]; 
+  
+    // Remove the first key from right sibling 
+    for (int i = 1; i < rightSibling->n; i++) { 
+        rightSibling->keys[i - 1] = rightSibling->keys[i]; 
+    } 
+  
+    rightSibling->n--; 
+  
+    cout << "Borrowed from next sibling.\n"; 
+} 
+  
+int main() { 
+    Node* parent = new Node(); 
+    Node* current = new Node(); 
+    Node* rightSibling = new Node(); 
+  
+    parent->n = 1; 
+    parent->keys[0] = 20; 
+  
+    current->n = 2; 
+
+--- Page 13 ---
+الثالثة السنة – معلوماتية هندسة                                                                                                                 صافي  غادة  .د :إعداد 
+مقرر خوارزميات وبني معطيات 3                                                                                                 عملي محاضرة  8 
+    current->keys[0] = 10; 
+    current->keys[1] = 15; 
+  
+    rightSibling->n = 3; 
+    rightSibling->keys[0] = 25; 
+    rightSibling->keys[1] = 30; 
+    rightSibling->keys[2] = 35; 
+  
+    cout << "Before deletion:\n"; 
+    printNode("Parent:", parent); 
+    printNode("Current node:", current); 
+    printNode("Right sibling:", rightSibling); 
+  
+    deleteKey(current, 15); 
+  
+    cout << "\nAfter deleting 15:\n"; 
+    printNode("Current node:", current); 
+  
+    if (current->n < MIN_KEYS) { 
+        borrowFromNext(parent, current, rightSibling); 
+    } 
+  
+    cout << "\nAfter fixing underflow:\n"; 
+    printNode("Parent:", parent); 
+    printNode("Current node:", current); 
+    printNode("Right sibling:", rightSibling); 
+  
+    return 0; 
+} 
+اللاحق الأخ من استلاف  مع ورقة  من حذف :4 الكود 
+التمرين 1: عد ل القيم كما يأتي: الأب                          [40]، والعقدة الحالية [10 | 20]، والأخ اللاحق [50 | 60 | 70]. احذف المفتاح  20، ثم طب ق عملية                 
+الاستلاف من الأخ اللاحق. اكتب شكل الأب والعقدة الحالية والأخ اللاحق بعد المعالجة. 
+التمرين 2: غي ر الأخ اللاحق ليصبح                      [25 | 30 | 35 | 38]، ثم احذف المفتاح 15 من العقدة الحالية [10 | 15]. نف ذ البرنامج، وبي ن أي مفتاح                               
+يصعد إلى الأب، وأي مفتاح ينزل إلى العقدة الناقصة . 
+ملاحظة للطالب: قبل تشغيل الكود، ارسم الحالة على الورق، وحدد نوع المعالجة المطلوبة: حذف مباشر، استلاف، أم دمج. 
+الكود 5: حذف من ورقة مع دمجMerge 
+يعرض هذا الكود حالة عدم إمكانية الاستلاف، ولذلك يتم الدمج بين العقدة الحالية والأخ السابق ومفتاح من الأب 
+include <iostream> 
+using namespace std; 
+  
+const int MAX_KEYS = 4; 
+const int MIN_KEYS = 2; 
+  
+struct Node { 
+    int keys[MAX_KEYS + 1]; 
+    int n; 
+  
+    Node() { 
+        n = 0; 
+    } 
+}; 
+  
+void printNode(string name, Node* node) { 
+    cout << name << " [ "; 
+    for (int i = 0; i < node->n; i++) { 
+        cout << node->keys[i] << " "; 
+    } 
+
+--- Page 14 ---
+الثالثة السنة – معلوماتية هندسة                                                                                                                 صافي  غادة  .د :إعداد 
+مقرر خوارزميات وبني معطيات 3                                                                                                 عملي محاضرة  8 
+    cout << "]\n"; 
+} 
+  
+void deleteKey(Node* node, int key) { 
+    int index = -1; 
+  
+    for (int i = 0; i < node->n; i++) { 
+        if (node->keys[i] == key) { 
+            index = i; 
+            break; 
+        } 
+    } 
+  
+    if (index == -1) return; 
+  
+    for (int i = index + 1; i < node->n; i++) { 
+        node->keys[i - 1] = node->keys[i]; 
+    } 
+  
+    node->n--; 
+} 
+  
+// Merge the current node with the previous sibling 
+void mergeWithPrevious(Node* parent, Node* leftSibling, Node* current) { 
+    // Move the parent key down to the left sibling 
+    leftSibling->keys[leftSibling->n] = parent->keys[0]; 
+    leftSibling->n++; 
+  
+    // Copy all keys from current node to left sibling 
+    for (int i = 0; i < current->n; i++) { 
+        leftSibling->keys[leftSibling->n] = current->keys[i]; 
+        leftSibling->n++; 
+    } 
+  
+    // In this simple example, parent becomes empty 
+    parent->n = 0; 
+  
+    cout << "Merged nodes.\n"; 
+} 
+  
+int main() { 
+    Node* parent = new Node(); 
+    Node* leftSibling = new Node(); 
+    Node* current = new Node(); 
+  
+    parent->n = 1; 
+    parent->keys[0] = 20; 
+  
+    leftSibling->n = 2; 
+    leftSibling->keys[0] = 10; 
+    leftSibling->keys[1] = 15; 
+  
+    current->n = 2; 
+    current->keys[0] = 25; 
+    current->keys[1] = 30; 
+  
+    cout << "Before deletion:\n"; 
+    printNode("Parent:", parent); 
+    printNode("Left sibling:", leftSibling); 
+    printNode("Current node:", current); 
+  
+    deleteKey(current, 25); 
+  
+    cout << "\nAfter deleting 25:\n"; 
+    printNode("Current node:", current); 
+  
+    if (current->n < MIN_KEYS) { 
+        mergeWithPrevious(parent, leftSibling, current); 
+
+--- Page 15 ---
+الثالثة السنة – معلوماتية هندسة                                                                                                                 صافي  غادة  .د :إعداد 
+مقرر خوارزميات وبني معطيات 3                                                                                                 عملي محاضرة  8 
+    } 
+  
+    cout << "\nAfter merging:\n"; 
+    printNode("Parent:", parent); 
+    printNode("Merged node:", leftSibling); 
+  
+    return 0; 
+} 
+ 
+دمج مع ورقة  من حذف :5 الكود Merge 
+يملك لا السابق الأخ أن  بما .40 احذف]. 50|  40[ الحالية العقدة ،]20|  10[ السابق الأخ ،]30[ الأب :يأتي كما القيم عد ل      :1 التمرين 
+من أكثر MIN_KEYS، الناتجة العقدة واكتب الدمج طب ق     . 
+الحالية العقدة ،]30[ الأب :المثال استخدم .السابق الأخ بدل اللاحق الأخ مع  الدمج يتم بحيث الدمج دالة من معدلة نسخة اكتب :2 التمرين 
+[10 | 20]، الأب مفتاح مع العقدتين وادمج 20 احذف ثم ، ]50|  40[ اللاحق الأخ. 
+دمج أم  استلاف، مباشر، حذف المعالجة هل وحدد الورق  على الحالة  ارسم الكود، تشغيل قبل  :للطالب  ملاحظة. 
